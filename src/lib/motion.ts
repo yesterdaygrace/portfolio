@@ -5,6 +5,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 // Register GSAP ScrollTrigger plugin once
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
+
+  // Scrubbed triggers measure layout once; re-measure after fonts and images
+  // settle so refreshes (including restored scroll positions) start in the
+  // correct blurred/hidden state and play through on scroll.
+  const refresh = () => ScrollTrigger.refresh();
+  if (document.readyState === "complete") requestAnimationFrame(refresh);
+  else window.addEventListener("load", refresh, { once: true });
+  document.fonts?.ready.then(refresh);
 }
 
 export { gsap, ScrollTrigger };

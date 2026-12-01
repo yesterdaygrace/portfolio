@@ -46,7 +46,7 @@ export default function About() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-16">
         {/* Left Column: Thesis & Background (7 cols) */}
         <div className="lg:col-span-7">
-          <span className="section-label">ABOUT · ENGINEERING PHILOSOPHY</span>
+          <span data-blur-block className="section-label">ABOUT · ENGINEERING PHILOSOPHY</span>
           <h2 className="section-title">
             Engineering for durability over <em>transient trends</em>.
           </h2>
@@ -82,6 +82,7 @@ export default function About() {
         <div className="lg:col-span-5 flex flex-col gap-5">
           <div className="bg-[var(--c-bg-deep)] border border-[var(--c-border)] p-6 sm:p-8">
             <div
+              data-blur-block
               className="font-mono text-xs uppercase tracking-widest pb-4 mb-6 border-b border-[var(--c-border)] flex items-center justify-between"
               style={{ color: "var(--c-emphasis)" }}
             >
@@ -91,7 +92,7 @@ export default function About() {
 
             <div className="divide-y divide-[var(--c-border)]">
               {dossier.map((item) => (
-                <div key={item.num} className="py-4 first:pt-0 last:pb-0">
+                <div data-blur-block key={item.num} className="py-4 first:pt-0 last:pb-0">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="font-mono text-xs text-[var(--c-accent)]">
                       {item.num}.
@@ -120,7 +121,7 @@ export default function About() {
             </div>
           </div>
 
-          <div className="bg-[var(--c-bg-mid)] border border-[var(--c-border)] p-5">
+          <div data-blur-block className="bg-[var(--c-bg-mid)] border border-[var(--c-border)] p-5">
             <span className="font-mono text-[13px] uppercase tracking-wider text-[var(--c-emphasis)] block mb-1 font-semibold">
               Primary Focus Area
             </span>
