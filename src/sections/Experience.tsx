@@ -51,6 +51,7 @@ export default function Experience() {
 
               <div className="lg:col-span-9">
                 <h3
+                  data-blur
                   className="text-2xl sm:text-[34px] font-semibold not-italic leading-[1.10] tracking-tight mb-3"
                   style={{ color: "var(--c-fg)" }}
                 >
@@ -113,6 +114,7 @@ export default function Experience() {
                           <ul className="space-y-3">
                             {highlights.map((h, i) => (
                               <li
+                                data-blur-block
                                 key={i}
                                 className="flex items-start gap-3 font-sans text-sm sm:text-base leading-relaxed text-[var(--c-fg)]"
                               >
@@ -134,6 +136,7 @@ export default function Experience() {
                           <ul className="space-y-2.5">
                             {exp.description.map((d, i) => (
                               <li
+                                data-blur-block
                                 key={i}
                                 className="flex items-start gap-3 font-sans text-xs sm:text-sm leading-relaxed text-[var(--c-fg-2)]"
                               >

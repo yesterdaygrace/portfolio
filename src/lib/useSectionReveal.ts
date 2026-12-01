@@ -46,11 +46,11 @@ export function useSectionReveal(
         // Scrubbed word-by-word reveal: each word un-blurs and fades in while
         // the block un-rotates, tied directly to scroll position.
         const restores: Array<() => void> = [];
-        el.querySelectorAll<HTMLElement>(".section-title, .section-description").forEach(
+        el.querySelectorAll<HTMLElement>(".section-title, .section-description, [data-blur]").forEach(
           (block, i) => {
             const { words, restore } = splitWords(block);
             restores.push(restore);
-            const isTitle = i % 2 === 0;
+            const isTitle = block.matches(".section-title, h3");
             const st = {
               trigger: block,
               start: "top bottom-=8%",
@@ -69,6 +69,26 @@ export function useSectionReveal(
             );
           },
         );
+
+        // Block-level blur/fade scrub for elements whose inner layout
+        // (flex rows) can't be split into words.
+        el.querySelectorAll<HTMLElement>("[data-blur-block]").forEach((block) => {
+          gsap.fromTo(
+            block,
+            { opacity: 0.1, filter: "blur(4px)" },
+            {
+              opacity: 1,
+              filter: "blur(0px)",
+              ease: "none",
+              scrollTrigger: {
+                trigger: block,
+                start: "top bottom-=5%",
+                end: "top center+=20%",
+                scrub: true,
+              },
+            },
+          );
+        });
         return () => restores.forEach((r) => r());
       }, el);
 

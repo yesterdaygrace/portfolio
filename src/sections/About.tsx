@@ -55,13 +55,13 @@ export default function About() {
             className="space-y-6 prose font-sans text-base leading-[1.65]"
             style={{ color: "var(--c-fg-2)" }}
           >
-            <p>
+            <p data-blur>
               I am an Informatics Engineering graduate from Universitas Kristen
               Satya Wacana with over a year and five months of hands-on
               production experience owning backend business logic, database
               schemas, and web platform architecture.
             </p>
-            <p>
+            <p data-blur>
               My primary field work centers on replacing brittle legacy
               workflows with auditable software systems. At Dana Pensiun Sekolah
               Kristen, I single-handedly replaced a decade-old DOS financial
@@ -69,7 +69,7 @@ export default function About() {
               handling general ledger, journal processing, bank reconciliations,
               and executive reporting.
             </p>
-            <p>
+            <p data-blur>
               Whether structuring PostgreSQL and MySQL schemas for complex audit
               trails, configuring Nginx reverse proxies with SSL/TLS on Debian,
               or architecting recruiting CRMs with Laravel and Vue 3, my focus

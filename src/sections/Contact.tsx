@@ -80,7 +80,7 @@ export default function Contact() {
               <span className="font-mono text-[13px] block text-[var(--c-accent)] mb-1 uppercase">
                 Typography
               </span>
-              <p>
+              <p data-blur>
                 Set in Cormorant Garamond (editorial headings &amp; visual
                 identity), DM Sans (interface, navigation &amp; body), and
                 Courier Prime (technical metadata &amp; code).
@@ -90,7 +90,7 @@ export default function Contact() {
               <span className="font-mono text-[13px] block text-[var(--c-accent)] mb-1 uppercase">
                 Palette
               </span>
-              <p>
+              <p data-blur>
                 Slate #2E3344 field, muted terracotta #7E5246 accents, and warm
                 ivory #F7F1E2 type. Zero gradients or decorative shadows.
               </p>
@@ -99,7 +99,7 @@ export default function Contact() {
               <span className="font-mono text-[13px] block text-[var(--c-accent)] mb-1 uppercase">
                 Infrastructure
               </span>
-              <p>
+              <p data-blur>
                 Static Vite build deployed to GitHub Pages via automated GitHub
                 Actions pipeline with strict supply-chain dependency pins.
               </p>

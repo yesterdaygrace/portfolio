@@ -162,7 +162,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
             <span className="project-meta text-[var(--c-emphasis)] block mb-3 font-semibold">
               {lead.badge}
             </span>
-            <h3 className="font-display text-4xl sm:text-5xl leading-[1.05] mb-4">
+            <h3 data-blur className="font-display text-4xl sm:text-5xl leading-[1.05] mb-4">
               <a
                 href={`#/projects/${lead.id}`}
                 onClick={(e) => handleProjectClick(lead.id, e)}
@@ -171,7 +171,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                 {lead.title}
               </a>
             </h3>
-            <p className="project-description mb-6">{lead.description}</p>
+            <p data-blur className="project-description mb-6">{lead.description}</p>
             <p className="font-mono text-[13px] text-[var(--c-accent)] mb-8 leading-relaxed">
               {lead.tech.join(" · ")}
             </p>
@@ -212,7 +212,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
       </article>
 
       {/* ── Other projects: compact rows ───────────────────────────────── */}
-      <h3 className="font-display text-2xl mb-2">More projects</h3>
+      <h3 data-blur className="font-display text-2xl mb-2">More projects</h3>
       <ul className="divide-y divide-[var(--c-border)] border-y border-[var(--c-border)]">
         {rest.map((project) => (
           <li key={project.id} className="py-6 sm:py-8">
@@ -241,7 +241,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                     {project.title}
                   </a>
                 </h4>
-                <p className="text-[15px] leading-relaxed text-[var(--c-fg-2)] max-w-[56ch] line-clamp-3 mb-3">
+                <p data-blur className="text-[15px] leading-relaxed text-[var(--c-fg-2)] max-w-[56ch] line-clamp-3 mb-3">
                   {project.description}
                 </p>
                 <p className="font-mono text-[13px] text-[var(--c-accent)] mb-4">
