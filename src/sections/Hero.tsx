@@ -26,23 +26,24 @@ export default function Hero() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const ctx = gsap.context(() => {
         const tl = gsap.timeline({
-          defaults: { ease: "power2.out", clearProps: "all" },
+          defaults: { ease: "power3.out", clearProps: "all" },
         });
         tl.from(
           "[data-hero-header], [data-hero-portrait], [data-hero-kicker], [data-hero-lead], [data-hero-rule], [data-hero-facts], [data-hero-actions]",
           {
             autoAlpha: 0,
-            y: 8,
-            duration: 0.24,
-            stagger: 0.02,
+            y: 28,
+            duration: 0.9,
+            stagger: 0.12,
+            delay: 0.15,
           },
         ).from(
           "[data-hero-footer]",
           {
             autoAlpha: 0,
-            duration: 0.22,
+            duration: 0.8,
           },
-          "-=0.15",
+          "-=0.5",
         );
 
         // Headline: words rise in one by one, un-blurring as they land.
@@ -95,10 +96,10 @@ export default function Hero() {
 
       {/* Main Cover Body */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start my-auto">
-        {/* Archival Portrait: order-1 on mobile (above name & credentials), lg:order-2 on desktop */}
+        {/* Archival Portrait: after the name & pitch on every width, so the pitch and CTAs lead on mobile */}
         <div
           data-hero-portrait
-          className="lg:col-span-4 order-1 lg:order-2 flex flex-col items-center lg:items-end w-full"
+          className="lg:col-span-4 order-2 flex flex-col items-center lg:items-end w-full"
         >
           <figure
             role="button"
@@ -152,8 +153,8 @@ export default function Hero() {
           </figure>
         </div>
 
-        {/* Primary Column: Name & Credentials (order-2 on mobile, lg:order-1 on desktop) */}
-        <div className="lg:col-span-8 order-2 lg:order-1 flex flex-col items-start">
+        {/* Primary Column: Name & Credentials (first on every width) */}
+        <div className="lg:col-span-8 order-1 flex flex-col items-start">
           <h1
             data-hero-title
             className="hero-title not-italic"

@@ -86,9 +86,7 @@ export default function About() {
               className="font-mono text-xs uppercase tracking-widest pb-4 mb-6 border-b border-[var(--c-border)] flex items-center justify-between"
               style={{ color: "var(--c-emphasis)" }}
             >
-              <span>Dossier Overview</span>
-              <span style={{ color: "var(--c-accent)" }}>[CV-REF-2026]</span>
-            </div>
+              <span>Dossier Overview</span>            </div>
 
             <div className="divide-y divide-[var(--c-border)]">
               {dossier.map((item) => (

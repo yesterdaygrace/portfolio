@@ -3,7 +3,8 @@ import { gsap, ScrollTrigger } from "./motion";
 import { splitWords } from "./splitWords";
 
 /**
- * Attaches a restrained, single-run scroll reveal to an editorial section.
+ * Scroll reveals for an editorial section: section titles get a scroll-linked
+ * word blur (desktop), all other text a single fade + rise as it enters.
  * Automatically respects prefers-reduced-motion and cleans up on unmount.
  */
 export function useSectionReveal(
@@ -20,59 +21,45 @@ export function useSectionReveal(
 
     const mm = gsap.matchMedia();
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const ctx = gsap.context(() => {
-        // Target elements: either custom selector or standard data-reveal elements
-        const targets = el.querySelectorAll(
-          options?.itemsSelector || "[data-reveal], header, article, .vellum-section-content",
-        );
+    mm.add(
+      {
+        motion: "(prefers-reduced-motion: no-preference)",
+        desktop: "(min-width: 768px)",
+      },
+      (mmCtx) => {
+        const { motion, desktop } = mmCtx.conditions as { motion: boolean; desktop: boolean };
+        if (!motion) return;
 
-        if (targets.length > 0) gsap.from(targets, {
-          scrollTrigger: {
-            trigger: el,
-            start: "top 95%",
-            once: true,
-          },
-          autoAlpha: 0,
-          y: 50,
-          duration: 0.6,
-          stagger: options?.stagger ?? 0.1,
-          ease: "power2.out",
-          clearProps: "all",
-        });
-
-        // Blur/fade reveal. Elements below the fold are scrubbed to scroll
-        // position; elements already on screen at load or refresh (e.g. a
-        // restored scroll position inside About) play a timed intro instead,
-        // and elements already scrolled past snap to their final state.
         const restores: Array<() => void> = [];
         const cleanups: Array<() => void> = [];
-        const reveal = (
-          block: HTMLElement,
-          parts: gsap.TweenTarget,
-          from: gsap.TweenVars,
-          to: gsap.TweenVars,
-          end: string,
-          stagger = 0,
-          rotateFrom = 0,
-        ) => {
-          const tl = gsap.timeline({ paused: true });
-          if (rotateFrom) {
-            tl.fromTo(
-              block,
-              { rotate: rotateFrom, transformOrigin: "0% 50%" },
-              { rotate: 0, ease: "none", duration: 1 },
-              0,
-            );
-          }
-          tl.fromTo(parts, from, { ...to, ease: "none", stagger, duration: 1 }, 0);
 
+        // Section titles keep the signature scroll-linked word blur on desktop.
+        // Elements below the fold are scrubbed to scroll position; elements
+        // already on screen at load play a timed intro; elements scrolled past
+        // snap to their final state.
+        const titles = desktop
+          ? Array.from(el.querySelectorAll<HTMLElement>(".section-title"))
+          : [];
+        titles.forEach((block) => {
+          const { words, restore } = splitWords(block);
+          restores.push(restore);
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo(
+            block,
+            { rotate: 3, transformOrigin: "0% 50%" },
+            { rotate: 0, ease: "none", duration: 1 },
+            0,
+          );
+          tl.fromTo(
+            words,
+            { opacity: 0.1, filter: "blur(4px)" },
+            { opacity: 1, filter: "blur(0px)", ease: "none", stagger: 0.05, duration: 1 },
+            0,
+          );
           tl.progress(0);
 
-          // Decide the mode only after layout, fonts and the browser's
-          // scroll restoration have settled, so a refresh inside a section
-          // plays the intro instead of snapping to its finished state.
           let cancelled = false;
+          let st: ScrollTrigger | undefined;
           const decide = () => {
             if (cancelled) return;
             const r = block.getBoundingClientRect();
@@ -86,61 +73,66 @@ export function useSectionReveal(
                 ease: "power2.out",
               });
             } else {
-              ScrollTrigger.create({
+              st = ScrollTrigger.create({
                 trigger: block,
                 start: "top bottom-=8%",
-                end,
-                scrub: 1,
+                end: "bottom center+=10%",
+                scrub: 1.2,
                 animation: tl,
               });
             }
           };
-          const settle = () =>
-            requestAnimationFrame(() => requestAnimationFrame(decide));
+          const settle = () => requestAnimationFrame(() => requestAnimationFrame(decide));
           if (document.readyState === "complete") settle();
           else window.addEventListener("load", settle, { once: true });
           cleanups.push(() => {
             cancelled = true;
             window.removeEventListener("load", settle);
+            st?.kill();
+            tl.kill();
           });
-        };
-
-        el.querySelectorAll<HTMLElement>(
-          ".section-title, .section-description, [data-blur]",
-        ).forEach((block) => {
-          const { words, restore } = splitWords(block);
-          restores.push(restore);
-          const isTitle = block.matches(".section-title, h3");
-          reveal(
-            block,
-            words,
-            { opacity: 0.1, filter: "blur(4px)" },
-            { opacity: 1, filter: "blur(0px)" },
-            isTitle ? "bottom center+=10%" : "bottom center+=25%",
-            0.05,
-            isTitle ? 3 : 1.5,
-          );
         });
 
-        // Block-level variant for elements whose inner layout (flex rows,
-        // cards) can't be split into words.
-        el.querySelectorAll<HTMLElement>("[data-blur-block]").forEach((block) => {
-          reveal(
-            block,
-            block,
-            { opacity: 0.1, filter: "blur(4px)" },
-            { opacity: 1, filter: "blur(0px)" },
-            "top center+=20%",
-          );
-        });
+        // All other text: one play-once fade + rise when it enters, staggered
+        // with whatever enters alongside it. Only leaf matches animate, so a
+        // card and the paragraph inside it never animate twice.
+        const candidates = Array.from(
+          el.querySelectorAll<HTMLElement>(
+            options?.itemsSelector ||
+              "h2, h3, h4, p, li, .section-label, [data-blur], [data-blur-block], a:has(picture), .vellum-btn, .vellum-btn-solid, .vellum-btn-accent",
+          ),
+        ).filter((n) => !titles.some((t) => t === n || t.contains(n)) && !n.closest("button"));
+        const items = candidates.filter((n) => !candidates.some((o) => o !== n && n.contains(o)));
+
+        if (items.length > 0) {
+          gsap.set(items, { autoAlpha: 0, y: 24 });
+          const batch = ScrollTrigger.batch(items, {
+            start: "top 88%",
+            once: true,
+            onEnter: (batchEls) =>
+              gsap.to(batchEls, {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: options?.stagger ?? 0.08,
+                ease: "power3.out",
+                overwrite: true,
+                // Inline transform would otherwise override the buttons' CSS hover lift.
+                clearProps: "opacity,visibility,transform",
+              }),
+          });
+          cleanups.push(() => {
+            batch.forEach((t) => t.kill());
+            gsap.set(items, { clearProps: "opacity,visibility,transform" });
+          });
+        }
+
         return () => {
           cleanups.forEach((c) => c());
           restores.forEach((r) => r());
         };
-      }, el);
-
-      return () => ctx.revert();
-    });
+      },
+    );
 
     return () => mm.revert();
   }, [sectionRef, options?.itemsSelector, options?.stagger]);

@@ -91,7 +91,7 @@ export default function Contact() {
                 Palette
               </span>
               <p data-blur>
-                Slate #2E3344 field, muted terracotta #7E5246 accents, and warm
+                Slate #2E3344 field, muted terracotta #D8A08A accents, and warm
                 ivory #F7F1E2 type. Zero gradients or decorative shadows.
               </p>
             </div>

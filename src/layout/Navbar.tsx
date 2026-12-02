@@ -247,7 +247,7 @@ export default function Navbar() {
           {/* Mobile hamburger button */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden flex items-center justify-center p-2 text-[var(--c-fg)]"
+            className="md:hidden flex items-center justify-center w-11 h-11 -mr-2 text-[var(--c-fg)]"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-drawer"

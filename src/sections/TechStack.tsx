@@ -46,7 +46,7 @@ export default function TechStack() {
 
             <div className="flex items-center gap-3 mb-2">
               <span
-                className="w-8 h-8 rounded border border-[var(--c-border)] bg-[var(--c-bg-mid)] flex items-center justify-center flex-shrink-0 text-[#F7F1E2]"
+                className="w-8 h-8 border border-[var(--c-border)] bg-[var(--c-bg-mid)] flex items-center justify-center flex-shrink-0 text-[#F7F1E2]"
                 style={{ color: "#F7F1E2" }}
                 aria-hidden="true"
               >

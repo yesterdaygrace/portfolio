@@ -2,6 +2,19 @@ import { useRef } from "react";
 import { useSectionReveal } from "@/lib/useSectionReveal";
 import { experiences } from "@/data/experience";
 
+// Data marks emphasis as **text**; render it instead of stripping it.
+function renderBold(text: string) {
+  return text.split(/\*\*(.*?)\*\*/g).map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className="font-semibold text-[var(--c-fg)]">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
 export default function Experience() {
   const sectionRef = useRef<HTMLElement>(null);
   useSectionReveal(sectionRef);
@@ -62,8 +75,6 @@ export default function Experience() {
                   style={{ color: "var(--c-fg-2)" }}
                 >
                   <span>ROLE TYPE: {exp.type.toUpperCase()}</span>
-                  <span>·</span>
-                  <span>STATUS: COMPLETED DELIVERABLE</span>
                 </div>
               </div>
             </div>
@@ -121,7 +132,7 @@ export default function Experience() {
                                 <span className="font-mono text-xs flex-shrink-0 mt-1 text-[var(--c-accent)] font-medium">
                                   0{i + 1}.
                                 </span>
-                                <span>{h.replace(/\*\*(.*?)\*\*/g, "$1")}</span>
+                                <span>{renderBold(h)}</span>
                               </li>
                             ))}
                           </ul>
@@ -143,7 +154,7 @@ export default function Experience() {
                                 <span className="font-mono text-xs flex-shrink-0 mt-0.5 text-[var(--c-accent)]">
                                   —
                                 </span>
-                                <span>{d.replace(/\*\*(.*?)\*\*/g, "$1")}</span>
+                                <span>{renderBold(d)}</span>
                               </li>
                             ))}
                           </ul>

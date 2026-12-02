@@ -26,14 +26,14 @@ export interface PanelSection {
 
 export const sections: PanelSection[] = [
   { id: "hero", label: "Cover", direction: "up", Component: Hero },
-  { id: "about", label: "About", direction: "right", Component: About },
+  { id: "projects", label: "Projects", direction: "up", Component: Projects },
   {
     id: "experience",
     label: "Experience",
     direction: "right",
     Component: Experience,
   },
+  { id: "about", label: "About", direction: "right", Component: About },
   { id: "stack", label: "Stack", direction: "right", Component: TechStack },
-  { id: "projects", label: "Projects", direction: "up", Component: Projects },
   { id: "contact", label: "Contact", direction: "up", Component: Contact },
 ];
