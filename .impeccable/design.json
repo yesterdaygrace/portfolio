@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T17:05:28.915Z",
+  "title": "Design System: Kevin Van Diesel Chansa — Engineering Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#181B25",
+          "#252A37",
+          "#2E3344",
+          "#353A4A",
+          "#3B4051",
+          "#5A6074",
+          "#8A8FA0",
+          "#C9CCD5"
+        ]
+      },
+      "parchment": {
+        "role": "neutral",
+        "displayName": "Parchment",
+        "tonalRamp": [
+          "#3A372F",
+          "#5C574B",
+          "#7F7969",
+          "#A39C89",
+          "#C5BEA9",
+          "#DED7C3",
+          "#EEE8D6",
+          "#F7F1E2"
+        ]
+      },
+      "terracotta": {
+        "role": "primary",
+        "displayName": "Terracotta Annotation",
+        "tonalRamp": [
+          "#3A241E",
+          "#5A382E",
+          "#7E5246",
+          "#A2705F",
+          "#D8A08A",
+          "#E4B6A2",
+          "#F3C8B4",
+          "#FAE6DC"
+        ]
+      },
+      "blush-emphasis": {
+        "role": "primary",
+        "displayName": "Blush Emphasis"
+      },
+      "terracotta-deep": {
+        "role": "primary",
+        "displayName": "Deep Terracotta"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "label": {
+        "displayName": "Annotation Label",
+        "purpose": "Mono uppercase labels and metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "drawer",
+        "value": "0 25px 50px -12px rgba(0,0,0,0.25)",
+        "purpose": "Mobile nav drawer only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quad",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Button lift, 150ms."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Drawer entrance, 220ms."
+      },
+      {
+        "name": "reveal",
+        "value": "power3.out 0.8s, y 24px → 0",
+        "purpose": "Play-once text reveal on scroll."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Default action.",
+      "html": "<a class=\"ds-btn\" href=\"#\">View case study →</a>",
+      "css": ".ds-btn{display:inline-flex;gap:.5rem;padding:.75rem 1.4rem;border:1px solid var(--c-border);background:transparent;color:var(--c-fg);font:600 14px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;border-radius:0;transition:transform .15s cubic-bezier(.25,1,.5,1),background-color .2s,border-color .2s,color .2s}.ds-btn:hover{background:rgba(247,241,226,.08);border-color:var(--c-fg);color:var(--c-emphasis);transform:translateY(-1px)}.ds-btn:focus-visible{outline:2px solid var(--c-emphasis);outline-offset:3px}"
+    },
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Primary contact action.",
+      "html": "<a class=\"ds-btn-solid\" href=\"#\">Get in touch</a>",
+      "css": ".ds-btn-solid{display:inline-flex;padding:.75rem 1.4rem;border:1px solid var(--c-fg);background:var(--c-fg);color:var(--c-bg-deep);font:600 14px/1 'DM Sans',system-ui,sans-serif;text-decoration:none;border-radius:0;transition:transform .15s cubic-bezier(.25,1,.5,1),background-color .2s}.ds-btn-solid:hover{background:var(--c-emphasis);border-color:var(--c-emphasis);transform:translateY(-1px)}.ds-btn-solid:focus-visible{outline:2px solid var(--c-emphasis);outline-offset:3px}"
+    },
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Secondary, annotated action.",
+      "html": "<a class=\"ds-btn-accent\" href=\"#\">GitHub</a>",
+      "css": ".ds-btn-accent{display:inline-flex;padding:.75rem 1.4rem;border:1px solid var(--c-accent);background:transparent;color:var(--c-accent);font:600 14px/1 'DM Sans',system-ui,sans-serif;text-decoration:none;border-radius:0;transition:background-color .2s,color .2s}.ds-btn-accent:hover{background:rgba(126,82,70,.34);color:var(--c-emphasis);border-color:var(--c-emphasis)}.ds-btn-accent:focus-visible{outline:2px solid var(--c-emphasis);outline-offset:3px}"
+    },
+    {
+      "name": "Section Header",
+      "kind": "custom",
+      "description": "Label, serif headline with italic emphasis, lead.",
+      "html": "<header class=\"ds-sh\"><span class=\"ds-sh-label\">PROJECTS · FLAGSHIP SYSTEMS</span><h2 class=\"ds-sh-title\">Systems I've <em>shipped</em></h2><p class=\"ds-sh-lead\">Architecture decisions you can check against the code.</p></header>",
+      "css": ".ds-sh-label{display:block;font:12px/1.4 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c-accent);margin-bottom:12px}.ds-sh-title{font:600 48px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.015em;color:var(--c-fg);margin:0 0 16px}.ds-sh-title em{font-style:italic;font-weight:400;color:var(--c-emphasis)}.ds-sh-lead{font:20px/1.55 'DM Sans',system-ui,sans-serif;color:var(--c-fg-2);max-width:680px;margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Vellum",
+    "overview": "A draughtsman's sheet on an ink-blue desk at night: parchment type, terracotta annotation, square hairline forms, tonal depth. Inferred, unconfirmed.",
+    "keyCharacteristics": [
+      "Dark-only ink ground",
+      "Upright Cormorant headlines with italic blush emphasis",
+      "Courier Prime annotation labels",
+      "Zero radius, hairline borders",
+      "Reduced-motion-safe scroll motion"
+    ],
+    "rules": [
+      {
+        "name": "The Annotation Rule",
+        "body": "Terracotta marks metadata and accents; never body text or large fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Upright Headline Rule",
+        "body": "Headlines are upright 600; italics only as 400 emphasis words.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep borders 1px parchment hairlines",
+      "Do use Courier Prime uppercase labels",
+      "Do gate motion behind reduced-motion"
+    ],
+    "donts": [
+      "Don't round corners",
+      "Don't add card shadows",
+      "Don't use terracotta for body text",
+      "Don't add a light theme"
+    ]
+  }
+}
