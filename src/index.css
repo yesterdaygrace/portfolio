@@ -206,6 +206,30 @@
   }
 }
 
+/* Reels-style vertical paging on phones: one swipe = one section.
+   Sections taller than the screen still scroll freely inside (per the
+   scroll-snap spec); snapping only resumes at their edges and at each
+   featured project card. Disabled for reduced-motion users. */
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y mandatory;
+    overscroll-behavior-y: none;
+  }
+
+  .vellum-section {
+    min-height: 100dvh;
+    scroll-margin-top: 0;
+    padding-top: 5.5rem;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  #projects article {
+    scroll-snap-align: start;
+    scroll-margin-top: 4.5rem;
+  }
+}
+
 /* Button & interactive states: DM Sans 14px / 600 weight from task.md */
 .vellum-btn {
   display: inline-flex;
