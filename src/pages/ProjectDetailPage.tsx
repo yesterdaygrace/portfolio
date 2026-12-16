@@ -57,7 +57,7 @@ export default function ProjectDetailPage({
       {/* ── Top Navigation / Breadcrumbs ───────────────────────────────── */}
       <nav
         aria-label="Breadcrumb navigation"
-        className="sticky top-0 z-40 w-full border-b border-[var(--c-border)] bg-[var(--c-bg-deep)]/90 backdrop-blur-md px-4 sm:px-8 py-3.5"
+        className="sticky top-14 z-40 w-full border-b border-[var(--c-border)] bg-[var(--c-bg-deep)]/90 backdrop-blur-md px-4 sm:px-8 py-3.5"
       >
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 sm:gap-3 text-xs font-mono">
@@ -561,36 +561,6 @@ export default function ProjectDetailPage({
         </section>
       </main>
 
-      {/* ── Footer ───────────────────────────────────────────────────── */}
-      <footer className="border-t border-[var(--c-border)] py-12 px-4 sm:px-8 mt-24 text-center font-mono text-xs text-[var(--c-fg-3)]">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>KEVIN CHANSA · SOFTWARE ENGINEER & DATABASE ARCHITECT</div>
-          <div className="flex items-center gap-4">
-            <a
-              href="https://github.com/yesterdaygrace"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--c-emphasis)] transition-colors"
-            >
-              GitHub ↗
-            </a>
-            <a
-              href="https://www.linkedin.com/in/kevin-chansa/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--c-emphasis)] transition-colors"
-            >
-              LinkedIn ↗
-            </a>
-            <a
-              href="mailto:kevandeschans@gmail.com"
-              className="hover:text-[var(--c-emphasis)] transition-colors"
-            >
-              Contact ↗
-            </a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

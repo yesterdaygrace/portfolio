@@ -56,45 +56,29 @@ function XIcon({ size = 18 }: { size?: number }) {
   );
 }
 import { profile, socialLinks } from "@/data/profile";
-import { sections } from "@/sections";
 
-const NAV_LINKS = sections
-  .filter((s) => s.id !== "hero")
-  .map((s) => ({ label: s.label, href: `#${s.id}`, id: s.id }));
+const NAV_LINKS = [
+  { id: "home", label: "Home", href: "#home" },
+  { id: "projects", label: "Projects", href: "#/projects" },
+] as const;
 
-const SECTION_IDS = sections.map((s) => s.id);
-
-const SOCIAL_LINKS = [
+export const SOCIAL_LINKS = [
   { icon: GithubIcon, href: socialLinks.github, label: "GitHub" },
   { icon: LinkedinIcon, href: socialLinks.linkedin, label: "LinkedIn" },
   { icon: MailIcon, href: socialLinks.email, label: "Email" },
   { icon: InstagramIcon, href: socialLinks.instagram, label: "Instagram" },
 ] as const;
 
-export default function Navbar() {
+export default function Navbar({ activeId }: { activeId: "home" | "projects" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
-  const activeSect = useRef("hero");
-  const [activeId, setActiveId] = useState("hero");
-
   const ticking = useRef(false);
 
   const handleScroll = useCallback(() => {
     const scrollY = window.scrollY;
     const docHeight =
       document.documentElement.scrollHeight - window.innerHeight;
-
-    let current = "hero";
-    for (const id of SECTION_IDS) {
-      const el = document.getElementById(id);
-      if (el) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= 140) {
-          current = id;
-        }
-      }
-    }
 
     if (progressRef.current) {
       progressRef.current.style.width =
@@ -111,10 +95,6 @@ export default function Navbar() {
         : "rgba(247, 241, 226, 0.12)";
     }
 
-    if (current !== activeSect.current) {
-      activeSect.current = current;
-      setActiveId(current);
-    }
   }, []);
 
   useEffect(() => {
@@ -155,14 +135,9 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  const scrollTo = (id: string, e: React.MouseEvent) => {
-    e.preventDefault();
-    const el = document.getElementById(id);
-    if (el) {
-      const headerHeight = 64;
-      const top = el.getBoundingClientRect().top + window.scrollY - headerHeight;
-      window.scrollTo({ top, behavior: "smooth" });
-    }
+  // App scrolls to the top on page change; this covers clicking the current page.
+  const handleNavClick = () => {
+    window.scrollTo({ top: 0, behavior: "instant" });
     setMenuOpen(false);
   };
 
@@ -177,17 +152,13 @@ export default function Navbar() {
         }}
       >
         <div
-          className="flex items-center justify-between mx-auto"
-          style={{
-            width: "min(100% - var(--gutter-desktop), 1200px)",
-            height: "3.5rem",
-          }}
+          className="flex items-center justify-between gap-4 h-14 px-4 lg:px-9"
         >
           {/* Logo / Brand signature (Cormorant Garamond 400 italic editorial accent) */}
           <a
-            href="#hero"
-            onClick={(e) => scrollTo("hero", e)}
-            className="font-display italic text-lg sm:text-xl tracking-tight transition-colors"
+            href="#home"
+            onClick={handleNavClick}
+            className="mr-auto font-display italic text-lg sm:text-xl tracking-tight transition-colors"
             style={{ color: "var(--c-fg)", textDecoration: "none" }}
           >
             {profile.name}
@@ -201,7 +172,8 @@ export default function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={(e) => scrollTo(link.id, e)}
+                  onClick={handleNavClick}
+                  aria-current={activeId === link.id ? "page" : undefined}
                   className="px-3 py-1.5 transition-colors border border-transparent"
                   style={{
                     color: isActive ? "var(--c-emphasis)" : "var(--c-fg-2)",
@@ -216,33 +188,6 @@ export default function Navbar() {
               );
             })}
           </nav>
-
-          {/* Right utility links (DM Sans 14px / 600 weight) */}
-          <div className="hidden sm:flex items-center gap-2">
-            <a
-              href={`${import.meta.env.BASE_URL}cv-kevin-chansa.pdf`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-sans text-xs font-semibold px-3 py-1.5 border border-[var(--c-border)] hover:border-[var(--c-fg)] text-[var(--c-fg-2)] hover:text-[var(--c-emphasis)] transition-colors"
-            >
-              CV (PDF) ↗
-            </a>
-
-            <div className="flex items-center gap-1 pl-2 border-l border-[var(--c-border)]">
-              {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  aria-label={label}
-                  className="flex items-center justify-center p-1.5 text-[var(--c-accent)] hover:text-[var(--c-fg)] transition-colors"
-                >
-                  <Icon size={14} />
-                </a>
-              ))}
-            </div>
-          </div>
 
           {/* Mobile hamburger button */}
           <button
@@ -297,12 +242,13 @@ export default function Navbar() {
             }}
           >
             <div className="p-6 font-sans text-sm font-medium">
-              <div className="flex flex-col gap-2 mb-6">
+              <div className="flex flex-col gap-2">
                 {NAV_LINKS.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
-                    onClick={(e) => scrollTo(link.id, e)}
+                    onClick={handleNavClick}
+                  aria-current={activeId === link.id ? "page" : undefined}
                     className="py-2.5 px-3 border-b border-[var(--c-border)] flex items-center justify-between"
                     style={{
                       color:
@@ -313,31 +259,6 @@ export default function Navbar() {
                   >
                     <span>{link.label}</span>
                     <span className="text-[var(--c-accent)]">→</span>
-                  </a>
-                ))}
-                <a
-                  href={`${import.meta.env.BASE_URL}cv-kevin-chansa.pdf`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="py-2.5 px-3 border-b border-[var(--c-border)] flex items-center justify-between font-semibold"
-                  style={{ color: "var(--c-emphasis)" }}
-                >
-                  <span>Download CV (PDF)</span>
-                  <span>↗</span>
-                </a>
-              </div>
-
-              <div className="flex items-center gap-4 pt-2 text-[var(--c-accent)]">
-                {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target={href.startsWith("http") ? "_blank" : undefined}
-                    rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    aria-label={label}
-                    className="p-1.5 hover:text-[var(--c-fg)] transition-colors"
-                  >
-                    <Icon size={16} />
                   </a>
                 ))}
               </div>

@@ -3,7 +3,6 @@ import Hero from "./Hero";
 import About from "./About";
 import Experience from "./Experience";
 import TechStack from "./TechStack";
-import Projects from "./Projects";
 import Contact from "./Contact";
 
 /**
@@ -26,14 +25,13 @@ export interface PanelSection {
 
 export const sections: PanelSection[] = [
   { id: "hero", label: "Cover", direction: "up", Component: Hero },
-  { id: "projects", label: "Projects", direction: "up", Component: Projects },
+  { id: "about", label: "About", direction: "right", Component: About },
   {
     id: "experience",
     label: "Experience",
     direction: "right",
     Component: Experience,
   },
-  { id: "about", label: "About", direction: "right", Component: About },
   { id: "stack", label: "Stack", direction: "right", Component: TechStack },
   { id: "contact", label: "Contact", direction: "up", Component: Contact },
 ];

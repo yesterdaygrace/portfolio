@@ -1,6 +1,9 @@
-import { lazy, Suspense, useState, useEffect, useCallback, useRef } from "react";
+import { lazy, Suspense, useState, useEffect, useCallback } from "react";
 import Navbar from "@/layout/Navbar";
+import ProfileSidebar from "@/layout/ProfileSidebar";
+import Footer from "@/layout/Footer";
 import { sections } from "@/sections";
+import Projects from "@/sections/Projects";
 import { SectionTransition } from "@/components/vellum/SectionTransition";
 
 const ProjectDetailPage = lazy(() => import("@/pages/ProjectDetailPage"));
@@ -9,22 +12,22 @@ const LazyAgentation = lazy(() =>
   import("agentation").then((m) => ({ default: m.Agentation }))
 );
 
-function parseHashRoute(): { view: "home" | "project"; projectId?: string } {
-  if (typeof window === "undefined") return { view: "home" };
-  const hash = window.location.hash || "";
+type Route = { view: "home" | "projects" | "project"; projectId?: string };
+
+function parseHashRoute(): Route {
+  const hash = window.location.hash;
   const match = hash.match(/^#\/?projects?\/([a-zA-Z0-9_-]+)/i);
-  if (match && match[1]) {
-    return { view: "project", projectId: match[1].toLowerCase() };
-  }
-  return { view: "home" };
+  if (match) return { view: "project", projectId: match[1].toLowerCase() };
+  return { view: /^#\/?projects\/?$/i.test(hash) ? "projects" : "home" };
 }
 
 function App() {
   const [route, setRoute] = useState(parseHashRoute);
-  const scrollToProjects = useRef(false);
 
   useEffect(() => {
     const handleHashChange = () => {
+      // The skip link's #content is an in-page jump, not a page change.
+      if (window.location.hash === "#content") return;
       setRoute(parseHashRoute());
     };
 
@@ -37,68 +40,87 @@ function App() {
     };
   }, []);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [route.view, route.projectId]);
+
   const handleSelectProject = useCallback((id: string) => {
     window.location.hash = `#/projects/${id}`;
-    window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
-  const handleBackToHome = useCallback(() => {
-    scrollToProjects.current = true;
-    window.location.hash = "#projects";
+  const handleBackToProjects = useCallback(() => {
+    window.location.hash = "#/projects";
   }, []);
 
-  // Once the home view has rendered after "back", bring the projects list into view.
-  useEffect(() => {
-    if (route.view !== "home" || !scrollToProjects.current) return;
-    scrollToProjects.current = false;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document
-      .getElementById("projects")
-      ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-  }, [route.view]);
+  const skipLink = (
+    <a
+      href="#content"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-[var(--c-emphasis)] focus:text-[var(--c-bg-deep)] focus:font-mono focus:text-xs focus:font-bold focus:shadow-lg focus:border focus:border-[var(--c-fg)] focus:outline-none"
+    >
+      Skip to main content ↓
+    </a>
+  );
 
   if (route.view === "project" && route.projectId) {
     return (
-      <Suspense
-        fallback={
-          <div className="min-h-screen bg-[var(--c-bg)] flex items-center justify-center p-8">
-            <div role="status" className="font-mono text-[13px] text-[var(--c-accent)] tracking-wider">
-              Loading project…
-            </div>
-          </div>
-        }
-      >
-        <ProjectDetailPage
-          projectId={route.projectId}
-          onBack={handleBackToHome}
-          onSelectProject={handleSelectProject}
-        />
-      </Suspense>
+      <>
+        {skipLink}
+        <Navbar activeId="projects" />
+        <div id="content" className="pt-14 pb-11">
+          <Suspense
+            fallback={
+              <div className="min-h-screen flex items-center justify-center p-8">
+                <div role="status" className="font-mono text-[13px] text-[var(--c-accent)] tracking-wider">
+                  Loading project…
+                </div>
+              </div>
+            }
+          >
+            <ProjectDetailPage
+              projectId={route.projectId}
+              onBack={handleBackToProjects}
+              onSelectProject={handleSelectProject}
+            />
+          </Suspense>
+        </div>
+        <Footer />
+      </>
     );
   }
 
   return (
     <>
-      <a
-        href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--c-emphasis)] focus:text-[var(--c-bg-deep)] focus:font-mono focus:text-xs focus:font-bold focus:shadow-lg focus:border focus:border-[var(--c-fg)] focus:outline-none"
-      >
-        Skip to main content ↓
-      </a>
-      <Navbar />
+      {skipLink}
+      <Navbar activeId={route.view === "home" ? "home" : "projects"} />
 
-      <main id="content" className="w-full relative">
-        {sections.map(({ id, Component }) => (
-          <SectionTransition key={id} id={id}>
-            {id === "projects" ? (
-              // @ts-expect-error onSelectProject is accepted by Projects
-              <Component onSelectProject={handleSelectProject} />
-            ) : (
-              <Component />
-            )}
-          </SectionTransition>
-        ))}
-      </main>
+      <div id="content" className="mx-auto w-full max-w-[1200px] px-4 lg:px-6 pb-11">
+      <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-x-12">
+        <main className="@container w-full min-w-0 relative">
+          {route.view === "projects" ? (
+            <Projects onSelectProject={handleSelectProject} />
+          ) : (
+            sections.filter(({ id }) => id !== "contact").map(({ id, Component }) => (
+              <SectionTransition key={id} id={id}>
+                <Component />
+              </SectionTransition>
+            ))
+          )}
+        </main>
+        <ProfileSidebar key={route.view} home={route.view === "home"} />
+        </div>
+        {/* Contact is outside the sidebar's grid, so the sticky profile stops at the end of Tech Stack and scrolls up with it. */}
+        {route.view === "home" && (
+          <div className="@container min-w-0 lg:mr-[308px] lg:min-h-[calc(100dvh-2.75rem)]">
+            {sections.filter(({ id }) => id === "contact").map(({ id, Component }) => (
+              <SectionTransition key={id} id={id}>
+                <Component />
+              </SectionTransition>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <Footer />
 
       {process.env.NODE_ENV === "development" &&
         typeof window !== "undefined" &&

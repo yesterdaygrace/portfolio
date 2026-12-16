@@ -40,8 +40,8 @@ export default function Experience() {
             className="border-t border-[var(--c-border)] pt-8 first:border-t-0 first:pt-0"
           >
             {/* Header: Entry Index + Period + Role */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-baseline mb-6">
-              <div className="lg:col-span-3">
+            <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-6 @3xl:gap-12 items-baseline mb-6">
+              <div className="@3xl:col-span-3">
                 <span
                   className="font-mono text-xs uppercase tracking-widest block mb-1 font-semibold"
                   style={{ color: "var(--c-emphasis)" }}
@@ -62,7 +62,7 @@ export default function Experience() {
                 </span>
               </div>
 
-              <div className="lg:col-span-9">
+              <div className="@3xl:col-span-9">
                 <h3
                   data-blur
                   className="text-2xl sm:text-[34px] font-semibold not-italic leading-[1.10] tracking-tight mb-3"
@@ -102,8 +102,8 @@ export default function Experience() {
             )}
 
             {/* Content List: Key highlights & description */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mt-6">
-              <div className="lg:col-span-3">
+            <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-6 @3xl:gap-12 mt-6">
+              <div className="@3xl:col-span-3">
                 <span
                   className="font-mono text-[13px] uppercase tracking-widest block"
                   style={{ color: "var(--c-accent)" }}
@@ -112,7 +112,7 @@ export default function Experience() {
                 </span>
               </div>
 
-              <div className="lg:col-span-9">
+              <div className="@3xl:col-span-9">
                 {(() => {
                   const highlights = exp.highlights ?? [];
                   return (

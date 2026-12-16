@@ -146,9 +146,9 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
     <section id="projects" ref={sectionRef} className="vellum-section">
       <header className="section-header">
         <span className="section-label">FLAGSHIP SOFTWARE · 2026</span>
-        <h2 className="section-title">
+        <h1 className="section-title">
           Selected work, <em>tested in production</em>.
-        </h2>
+        </h1>
         <p className="section-description">
           Production systems, database designs, and the applications built on
           them. Open any project for its architecture and documentation.
@@ -157,8 +157,8 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
 
       {/* ── Lead project: the production deployment ─────────────────────── */}
       <article className="border border-[var(--c-border)] bg-[var(--c-bg-deep)] p-6 sm:p-10 transition-colors hover:border-[var(--c-accent)] mb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-5 flex flex-col items-start">
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col items-start">
             <span className="project-meta text-[var(--c-emphasis)] block mb-3 font-semibold">
               {lead.badge}
             </span>
@@ -195,7 +195,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
               )}
             </div>
           </div>
-          <div className="lg:col-span-7">
+          <div className="w-full">
             <a
               href={`#/projects/${lead.id}`}
               onClick={(e) => handleProjectClick(lead.id, e)}

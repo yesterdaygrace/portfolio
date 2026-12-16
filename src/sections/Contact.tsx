@@ -1,21 +1,17 @@
 import { useRef } from "react";
 import { useSectionReveal } from "@/lib/useSectionReveal";
 import { profile, socialLinks } from "@/data/profile";
-import {
-  PinAnnotation,
-  AccentRule,
-} from "@/components/vellum/VellumComponents";
+import { AccentRule } from "@/components/vellum/VellumComponents";
 
 export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
   useSectionReveal(sectionRef);
-  const currentYear = new Date().getFullYear();
 
   return (
     <section
       id="contact"
       ref={sectionRef}
-      className="vellum-section min-h-[90vh] flex flex-col justify-between"
+      className="vellum-section"
     >
       <div>
         <header className="section-header max-w-4xl">
@@ -108,28 +104,6 @@ export default function Contact() {
         </div>
       </div>
 
-      {/* Footer bar */}
-      <footer className="pt-8 border-t border-[var(--c-border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-[var(--c-accent)]">
-        <PinAnnotation
-          counter={`ARCHIVE / ${currentYear}`}
-          note={`${profile.name} — Semarang, Central Java, Indonesia`}
-          secondaryNote="All engineering milestones and performance metrics verified"
-        />
-
-        <div className="flex items-center gap-4">
-          <a
-            href="#hero"
-            className="hover:underline inline-flex items-center min-h-11 px-1"
-            style={{ color: "var(--c-fg-2)" }}
-          >
-            Return to Top ↑
-          </a>
-          <span>·</span>
-          <span style={{ color: "var(--c-fg-2)" }}>
-            &copy; {currentYear} {profile.name}
-          </span>
-        </div>
-      </footer>
     </section>
   );
 }

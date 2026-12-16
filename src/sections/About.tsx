@@ -43,9 +43,9 @@ export default function About() {
 
   return (
     <section id="about" ref={sectionRef} className="vellum-section">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-16">
+      <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-12 @3xl:gap-16 items-start mb-16">
         {/* Left Column: Thesis & Background (7 cols) */}
-        <div className="lg:col-span-7">
+        <div className="@3xl:col-span-7">
           <span data-blur-block className="section-label">ABOUT · ENGINEERING PHILOSOPHY</span>
           <h2 className="section-title">
             Engineering for durability over <em>transient trends</em>.
@@ -79,7 +79,7 @@ export default function About() {
         </div>
 
         {/* Right Column: Numbered Dossier (5 cols) */}
-        <div className="lg:col-span-5 flex flex-col gap-5">
+        <div className="@3xl:col-span-5 flex flex-col gap-5">
           <div className="bg-[var(--c-bg-deep)] border border-[var(--c-border)] p-6 sm:p-8">
             <div
               data-blur-block

@@ -22,7 +22,7 @@ export default function TechStack() {
       </header>
 
       {/* 2x2 Ledger Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 border-t border-[var(--c-border)] pt-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 @3xl:gap-12 border-t border-[var(--c-border)] pt-8">
         {skillCategories.map((cat, idx) => (
           <div
             key={cat.id}
