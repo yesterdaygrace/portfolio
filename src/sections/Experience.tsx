@@ -23,18 +23,17 @@ export default function Experience() {
     <section id="experience" ref={sectionRef} className="vellum-section">
       {/* ── Section Header (Normalized Rhythm) ────────────────────────────── */}
       <header className="section-header">
-        <span className="section-label">CHRONOLOGICAL RECORD · 2024 — 2025</span>
+        <span className="section-label">CHRONOLOGICAL RECORD · 2024 TO PRESENT</span>
         <h2 className="section-title">
-          Production engineering with <em>documented impact</em>.
+          Where I&rsquo;ve <em>worked</em>.
         </h2>
         <p className="section-description">
-          Documented history of architectural delivery, contract
-          responsibilities, and verified operational milestones.
+          What I built and ran in each role.
         </p>
       </header>
 
       <div className="space-y-16">
-        {experiences.map((exp, idx) => (
+        {experiences.map((exp) => (
           <article
             key={exp.id}
             className="border-t border-[var(--c-border)] pt-8 first:border-t-0 first:pt-0"
@@ -43,16 +42,10 @@ export default function Experience() {
             <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-6 @3xl:gap-12 items-baseline mb-6">
               <div className="@3xl:col-span-3">
                 <span
-                  className="font-mono text-xs uppercase tracking-widest block mb-1 font-semibold"
-                  style={{ color: "var(--c-emphasis)" }}
-                >
-                  ENTRY 0{idx + 1}
-                </span>
-                <span
                   className="font-mono text-xs block"
                   style={{ color: "var(--c-accent)" }}
                 >
-                  {exp.period.replace(/\s*–\s*/, " — ")}
+                  {exp.period.replace(/\s*–\s*/, " to ")}
                 </span>
                 <span
                   className="font-mono text-[13px] block mt-1"
@@ -130,7 +123,7 @@ export default function Experience() {
                                 className="flex items-start gap-3 font-sans text-sm sm:text-base leading-relaxed text-[var(--c-fg)]"
                               >
                                 <span className="font-mono text-xs flex-shrink-0 mt-1 text-[var(--c-accent)] font-medium">
-                                  0{i + 1}.
+                                  •
                                 </span>
                                 <span>{renderBold(h)}</span>
                               </li>
@@ -152,7 +145,7 @@ export default function Experience() {
                                 className="flex items-start gap-3 font-sans text-xs sm:text-sm leading-relaxed text-[var(--c-fg-2)]"
                               >
                                 <span className="font-mono text-xs flex-shrink-0 mt-0.5 text-[var(--c-accent)]">
-                                  —
+                                  •
                                 </span>
                                 <span>{renderBold(d)}</span>
                               </li>

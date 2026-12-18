@@ -9,7 +9,7 @@ export default function ProfileSidebar({ home }: { home: boolean }) {
   return (
     <aside
       aria-label="Profile and social links"
-      className={`animate-in fade-in slide-in-from-right-8 duration-700 motion-reduce:animate-none order-first lg:order-none w-full max-w-[280px] mx-auto pt-24 lg:pt-0 ${offset} lg:self-start lg:mb-[92px] lg:sticky lg:top-20 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto`}
+      className={`animate-in fade-in slide-in-from-right-8 duration-700 motion-reduce:animate-none w-full max-w-[280px] mx-auto pt-10 lg:pt-0 ${offset} lg:self-start lg:mb-[92px] lg:sticky lg:top-20 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto`}
     >
       <div className="w-48 h-48 mx-auto rounded-full overflow-hidden border border-[var(--c-border)]">
         <picture>
@@ -37,7 +37,6 @@ export default function ProfileSidebar({ home }: { home: boolean }) {
             >
               <Icon size={14} />
               <span>{label}</span>
-              <span className="ml-auto font-mono text-xs uppercase tracking-widest text-[var(--c-accent)]">Open</span>
             </a>
           </li>
         ))}

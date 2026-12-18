@@ -22,8 +22,7 @@ export default function Contact() {
 
           <p className="section-description">
             I am currently {profile.availability.toLowerCase()}. Open to
-            full-stack engineering roles, contract system migrations, and
-            high-reliability backend development.
+            full-stack and backend engineering roles.
           </p>
 
           <AccentRule />
@@ -32,7 +31,7 @@ export default function Contact() {
         {/* Action buttons */}
         <div className="flex flex-wrap gap-3 items-center mb-16">
           <a href={`mailto:${profile.email}`} className="vellum-btn-solid">
-            Send an Email ↗
+            Send an Email
           </a>
           <a
             href={`${import.meta.env.BASE_URL}cv-kevin-chansa.pdf`}
@@ -40,7 +39,7 @@ export default function Contact() {
             rel="noopener noreferrer"
             className="vellum-btn-accent"
           >
-            Download CV (PDF) ↗
+            Download CV (PDF)
           </a>
           <a
             href={socialLinks.linkedin}
@@ -58,49 +57,6 @@ export default function Contact() {
           >
             GitHub Profile ↗
           </a>
-        </div>
-
-        {/* Archival Colophon Box */}
-        <div className="border border-[var(--c-border)] bg-[var(--c-bg-deep)] p-6 sm:p-8 mb-12">
-          <span
-            className="font-mono text-xs uppercase tracking-widest block mb-3 font-medium"
-            style={{ color: "var(--c-emphasis)" }}
-          >
-            Colophon &amp; Design Architecture
-          </span>
-          <div
-            className="grid grid-cols-1 sm:grid-cols-3 gap-6 font-sans text-xs leading-relaxed"
-            style={{ color: "var(--c-fg-2)" }}
-          >
-            <div>
-              <span className="font-mono text-[13px] block text-[var(--c-accent)] mb-1 uppercase">
-                Typography
-              </span>
-              <p data-blur>
-                Set in Cormorant Garamond (editorial headings &amp; visual
-                identity), DM Sans (interface, navigation &amp; body), and
-                Courier Prime (technical metadata &amp; code).
-              </p>
-            </div>
-            <div>
-              <span className="font-mono text-[13px] block text-[var(--c-accent)] mb-1 uppercase">
-                Palette
-              </span>
-              <p data-blur>
-                Slate #2E3344 field, muted terracotta #D8A08A accents, and warm
-                ivory #F7F1E2 type. Zero gradients or decorative shadows.
-              </p>
-            </div>
-            <div>
-              <span className="font-mono text-[13px] block text-[var(--c-accent)] mb-1 uppercase">
-                Infrastructure
-              </span>
-              <p data-blur>
-                Static Vite build deployed to GitHub Pages via automated GitHub
-                Actions pipeline with strict supply-chain dependency pins.
-              </p>
-            </div>
-          </div>
         </div>
       </div>
 

@@ -258,7 +258,6 @@ export default function Navbar({ activeId }: { activeId: "home" | "projects" }) 
                     }}
                   >
                     <span>{link.label}</span>
-                    <span className="text-[var(--c-accent)]">→</span>
                   </a>
                 ))}
               </div>

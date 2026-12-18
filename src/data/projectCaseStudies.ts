@@ -502,199 +502,99 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
   },
   {
     id: "cinemasystem",
-    badge: "CONCURRENCY ENGINE · 2026",
+    badge: "BACKEND ASSESSMENT · 2026",
     figNumber: "FIG 03",
-    figCaption: "AUDITORIUM SEAT RESERVATION & SHOWTIME CONSOLE",
-    title: "CinemaSystem: High-Concurrency Cinema Ticketing API",
-    subtitle: "High-throughput ticketing engine with PostgreSQL GiST exclusion constraints and Redis Redlock",
+    figCaption: "SCHEDULE API & SCHEMA DESIGN",
+    title: "CinemaSystem: Cinema Schedule API",
+    subtitle: "Go API for managing screening schedules, with overlap protection in PostgreSQL",
     description:
-      "High-throughput online cinema ticketing backend in Go with Gin and PostgreSQL. Prevents double-booking race conditions during seat reservation using PostgreSQL GiST range exclusion constraints (btree_gist) and distributed Redis Redlock locking, accompanied by an interactive auditorium booking console.",
+      "A Go REST API built with Gin, GORM and PostgreSQL for a backend technical assessment. It covers JWT login with admin and customer roles, schedule management, and overlap protection in both application code and a btree_gist exclusion constraint. Seat booking and refunds are designed in the documents, not implemented.",
     year: "2026",
-    type: "Distributed Ticketing Engine",
-    status: "CONCURRENCY ARCHITECTURE",
+    type: "Backend API",
+    status: "TECHNICAL ASSESSMENT",
     client: "Technical Assessment for PT Mitra Kasih Perkasa (MKP)",
-    role: "Backend Architect & Concurrency Engineer",
-    tech: ["Go", "Gin", "PostgreSQL (btree_gist)", "Redis (Redlock)", "GORM", "Docker", "Swagger / OpenAPI"],
+    role: "Backend Engineer",
+    tech: ["Go", "Gin", "GORM", "PostgreSQL (btree_gist)", "JWT", "Docker Compose", "Swagger / OpenAPI"],
     thumbnail: `${import.meta.env.BASE_URL}cinemasystem-dashboard.png`,
     thumbnailWebp: `${import.meta.env.BASE_URL}cinemasystem-dashboard.webp`,
     imgWidth: 1440,
     imgHeight: 900,
     githubUrl: "https://github.com/yesterdaygrace/CinemaSystem",
     stats: [
-      {
-        label: "Concurrency Safety",
-        value: "btree_gist Exclusion",
-        detail: "PostgreSQL engine rejects overlapping studio schedules automatically",
-      },
-      {
-        label: "Distributed Locking",
-        value: "Redis Redlock",
-        detail: "10-minute hold TTL with automated background restock worker",
-      },
-      {
-        label: "Data Normalization",
-        value: "14 Tables (3NF)",
-        detail: "Decoupled physical seats from schedule-specific seat availability states",
-      },
-      {
-        label: "Resilience",
-        value: "100% Automated Refund",
-        detail: "Orchestrated refund pipeline when cinema operators cancel screenings",
-      },
+      { label: "Schedule Safety", value: "btree_gist", detail: "PostgreSQL rejects overlapping screenings in the same studio" },
+      { label: "Access Control", value: "JWT + 2 roles", detail: "Admins change schedules; customers can read them" },
+      { label: "Schema", value: "14 Tables", detail: "Covers cinemas, studios, seats, orders, payments and refunds" },
+      { label: "Documentation", value: "Swagger", detail: "OpenAPI spec and a Postman collection" },
     ],
     executiveSummary: {
       problem:
-        "High-demand cinema ticket releases cause traffic spikes where thousands of customers attempt to book identical seats within seconds. Typical architectures suffer from double-booking race conditions, studio schedule overlaps, and inventory leakage when users abandon payment carts.",
+        "The assessment asked for the design of a national cinema ticketing system and a working Go API for screening schedules. Two screenings must never overlap in the same studio.",
       solution:
-        "Designed a high-throughput ticketing engine using Go, PostgreSQL with btree_gist range exclusion constraints, and Redis Redlock distributed locks. Built a decoupled seat inventory model where availability is tracked per screening schedule rather than on physical seats.",
+        "Wrote the system and database design, then built the schedule API with JWT login, role checks, an application overlap check and a database exclusion constraint.",
       outcome:
-        "Guaranteed zero double-booking under concurrent load. Schedule collisions are blocked directly at the database engine level, and abandoned seat holds automatically return to inventory via a 10-minute TTL worker.",
+        "Delivered the design documents, the schema, the API and its tests. The booking, seat-hold and refund flows exist as design only.",
     },
     architecture: {
       topology:
-        "Incoming traffic passes through Cloudflare CDN/WAF and an Application Load Balancer to a stateless cluster of Go Gin worker instances. The workers use Redis for caching movie schedules and coordinating distributed Redlock seat reservations. PostgreSQL acts as the single source of transactional truth with multi-AZ replication.",
+        "A single Go Gin server talks to PostgreSQL through GORM and serves the API, Swagger UI and a small web demo. The demo simulates seat holds in the browser. The multi-region topology in the diagrams is a proposed design.",
       stackDetails: [
-        {
-          category: "Backend Engine",
-          tech: "Go & Gin",
-          rationale: "Enables sub-millisecond route handling and high concurrent connection density.",
-        },
-        {
-          category: "Transactional Database",
-          tech: "PostgreSQL with btree_gist",
-          rationale: "Provides native GiST range exclusion constraints preventing time range overlaps.",
-        },
-        {
-          category: "Distributed Caching & Lock",
-          tech: "Redis & Redlock",
-          rationale: "Coordinates multi-seat hold locks with explicit TTLs during checkout.",
-        },
-        {
-          category: "API Documentation",
-          tech: "Swagger / OpenAPI & Postman",
-          rationale: "Provides complete interactive documentation and exportable test collections.",
-        },
+        { category: "API", tech: "Go & Gin", rationale: "Routing and middleware for login, roles and schedule endpoints." },
+        { category: "Database", tech: "PostgreSQL with btree_gist", rationale: "A GiST exclusion constraint prevents overlapping time ranges." },
+        { category: "Data Access", tech: "GORM", rationale: "Queries and models for users and schedules." },
+        { category: "API Documentation", tech: "Swagger / OpenAPI & Postman", rationale: "Interactive documentation and an exportable collection." },
       ],
     },
     keyDecisions: [
       {
-        title: "Decoupled Show-Seat Inventory Model",
-        problem:
-          "Storing seat status directly on physical seat records (e.g. Seat A10 = SOLD) prevents physical seats from hosting multiple movie showtimes throughout the day.",
-        decision:
-          "Modeled seat availability in show_seats as a composite entity (schedule_id + seat_id).",
-        impact:
-          "Physical auditorium layouts remain static while seat availability is isolated per screening schedule.",
+        title: "Two Layers of Overlap Protection",
+        problem: "An application check alone can be beaten by two requests arriving at the same time.",
+        decision: "Check for overlap in the service, and add EXCLUDE USING gist on studio_id and the time range for scheduled screenings.",
+        impact: "Users get a clear 409 response, and the database still rejects an overlap that slips past the check.",
       },
       {
-        title: "PostgreSQL btree_gist Range Exclusion Constraints",
-        problem:
-          "Application-level checks for overlapping movie showtimes in the same auditorium are vulnerable to race conditions under rapid admin entry.",
-        decision:
-          "Implemented PostgreSQL exclusion constraint: EXCLUDE USING gist (studio_id WITH =, tstzrange(start_time, end_time) WITH &&).",
-        impact:
-          "The database engine itself rejects any overlapping showtime for the same studio with mathematical certainty.",
+        title: "Logical Cancellation",
+        problem: "Deleting a schedule would lose its history.",
+        decision: "Cancelling sets the status to CANCELLED, and the overlap rules ignore cancelled rows.",
+        impact: "The record is kept and the time slot can be booked again.",
       },
       {
-        title: "Distributed Seat Holds with Automated Restock",
-        problem:
-          "Users selecting seats without completing payment cause inventory lockup if holds do not expire reliably.",
-        decision:
-          "Configured 10-minute hold leases in Redis Redlock tied to database transaction state, supported by an asynchronous restock worker.",
-        impact:
-          "Expired reservations are immediately returned to available inventory without manual operator intervention.",
+        title: "Availability per Screening (Schema Design)",
+        problem: "A status stored on a physical seat cannot describe several screenings a day.",
+        decision: "Model availability in a table keyed on schedule and seat, with a unique constraint.",
+        impact: "The schema is ready for a booking flow, which is not built yet.",
       },
     ],
     features: [
-      {
-        name: "Interactive Auditorium Seat Booking Console",
-        description:
-          "Real-time visual seat map rendering available, held, and sold seats with instant tier pricing.",
-        technicalImplementation:
-          "Fetches show_seats state and applies Redis Redlock reservation upon seat selection.",
-      },
-      {
-        name: "Collision-Proof Schedule Management",
-        description:
-          "Admin portal for scheduling movie screenings with automatic cleaning gap enforcement.",
-        technicalImplementation:
-          "Leverages PostgreSQL btree_gist exclusion to prevent overlapping time ranges in any auditorium.",
-      },
-      {
-        name: "Automated Cancellation & 100% Refund Pipeline",
-        description:
-          "Orchestrates full ticket refunds and notifications if a cinema operator cancels a scheduled screening.",
-        technicalImplementation:
-          "Performs logical soft delete on schedule, queries affected orders, generates refund records, and releases seats.",
-      },
-      {
-        name: "Role-Based Authentication & JWT Security",
-        description:
-          "Secures customer and administrative endpoints with cryptographic tokens and permission checks.",
-        technicalImplementation:
-          "Gin middleware validates JWT bearer tokens, enforcing customer, cashier, and admin boundaries.",
-      },
+      { name: "Schedule Management", description: "List, view, create, update and cancel screenings.", technicalImplementation: "REST endpoints under /api/v1/schedules; changes require the admin role." },
+      { name: "Login and Roles", description: "Admin and customer accounts.", technicalImplementation: "bcrypt password hashes, JWT bearer tokens and Gin role middleware." },
+      { name: "Web Demo", description: "A browser console for trying roles, schedules and a seat map.", technicalImplementation: "Static page served by the API; seat holds are simulated in the browser." },
     ],
     dataIntegrity: {
-      summary:
-        "The schema spans 14 normalized tables in 3NF with foreign keys, composite unique constraints, and PostgreSQL range exclusion rules.",
+      summary: "The schema has 14 tables with foreign keys, unique constraints and a range exclusion rule.",
       rules: [
-        "A seat can only be booked once per screening schedule: UNIQUE(schedule_id, seat_id).",
-        "Screening schedules in the same studio cannot overlap in time via GiST range exclusion.",
-        "Order totals must equal the sum of itemized ticket prices within the database transaction.",
-        "Schedule deletions use soft delete flags to preserve historical audit trails for financial reconciliation.",
+        "Scheduled screenings in the same studio cannot overlap.",
+        "A screening must end after it starts.",
+        "One row per seat per schedule: UNIQUE (jadwal_id, kursi_id).",
+        "Cancelled schedules are kept, not deleted.",
       ],
       schemaHighlights: [
-        {
-          table: "schedules",
-          role: "Screening showtimes tied to movies and auditoriums with range constraints",
-          constraints: "EXCLUDE USING gist (studio_id WITH =, tstzrange(start_time, end_time) WITH &&)",
-        },
-        {
-          table: "show_seats",
-          role: "Stateful seat availability per schedule (AVAILABLE, HELD, BOOKED)",
-          constraints: "UNIQUE (schedule_id, seat_id), FOREIGN KEY (schedule_id), FOREIGN KEY (seat_id)",
-        },
-        {
-          table: "orders",
-          role: "Customer purchase records with payment statuses (PENDING, PAID, CANCELLED, REFUNDED)",
-          constraints: "PRIMARY KEY (id), FOREIGN KEY (user_id), NUMERIC(12,2) for totals",
-        },
-        {
-          table: "refunds",
-          role: "Audit log of refund disbursements linked to orders and original payments",
-          constraints: "FOREIGN KEY (order_id), FOREIGN KEY (payment_id), NUMERIC(12,2) amount",
-        },
+        { table: "jadwal", role: "Screening schedules", constraints: "EXCLUDE USING gist (studio_id, time range) WHERE status = 'SCHEDULED'" },
+        { table: "kursi_jadwal", role: "Seat availability per schedule", constraints: "UNIQUE (jadwal_id, kursi_id)" },
+        { table: "event_pembayaran", role: "Payment provider events", constraints: "UNIQUE (id_event_provider)" },
       ],
     },
     visuals: [
-      {
-        title: "Cloud Architecture Topology",
-        caption: "High-level national scale topology: Cloudflare, ALB, stateless Go workers, Redis, and multi-AZ PostgreSQL.",
-        image: `${import.meta.env.BASE_URL}projects/cinemasystem/system-topology.jpg`,
-        alt: "CinemaSystem Cloud Architecture Topology",
-      },
-      {
-        title: "Transaction & Auto-Restock Flowchart",
-        caption: "End-to-end flowchart from seat selection through 10-minute hold, payment, and refund processing.",
-        image: `${import.meta.env.BASE_URL}projects/cinemasystem/flowchart-pemesanan.jpg`,
-        alt: "CinemaSystem Transaction Flowchart",
-      },
-      {
-        title: "Database Entity Relationship Diagram (ERD)",
-        caption: "14 relational tables in 3NF modeling branches, studios, schedules, seats, orders, and refunds.",
-        image: `${import.meta.env.BASE_URL}projects/cinemasystem/database-erd.jpg`,
-        alt: "CinemaSystem Database ERD Diagram",
-      },
+      { title: "Proposed Cloud Topology", caption: "Design proposal from the assessment. Not deployed.", image: `${import.meta.env.BASE_URL}projects/cinemasystem/system-topology.jpg`, alt: "Proposed cinema ticketing cloud topology" },
+      { title: "Proposed Booking Flow", caption: "Design of seat selection, hold, payment and refund. Not implemented.", image: `${import.meta.env.BASE_URL}projects/cinemasystem/flowchart-pemesanan.jpg`, alt: "Proposed ticket booking flowchart" },
+      { title: "Database Entity Relationship Diagram (ERD)", caption: "The 14-table schema.", image: `${import.meta.env.BASE_URL}projects/cinemasystem/database-erd.jpg`, alt: "CinemaSystem database ERD" },
     ],
     verification: {
-      summary:
-        "Verified with automated Go test suites, concurrent booking simulation scripts, and Swagger API documentation.",
+      summary: "Go unit tests and API integration tests.",
       checks: [
-        "Tested 100 concurrent reservation requests competing for the same single seat (1 winner, 99 clean 409 rejections).",
-        "Verified PostgreSQL btree_gist rejects overlapping schedule inserts with 23P01 exclusion violation.",
-        "Confirmed 10-minute hold TTL expires and returns unpurchased seats to available status.",
-        "Executed full Postman collection covering authentication, schedule CRUD, booking, and refund flows.",
+        "Login and role permissions.",
+        "Creating an overlapping schedule returns 409 SCHEDULE_CONFLICT.",
+        "A cancelled time slot can be scheduled again.",
+        "Production config rejects the default JWT secret.",
       ],
     },
   },
@@ -702,13 +602,13 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
     id: "devscout",
     badge: "FEATURED APPLICATION · 2026",
     figNumber: "FIG 04",
-    figCaption: "PIPELINE CRM & CANDIDATE TRACKING",
-    title: "DevScout: Developer Recruitment CRM & Scoring Platform",
+    figCaption: "SEARCH, COLLECTIONS & CANDIDATE SCORING",
+    title: "DevScout: Developer Sourcing & Comparison Tool",
     subtitle: "GitHub developer sourcing and evaluation workspace with algorithmic scoring and Supabase RLS",
     description:
-      "An end-to-end recruitment CRM for sourcing, evaluating, and tracking candidate pipelines with GitHub developer data as the source of truth. Built with domain-driven workflows rather than generic demo CRUD, featuring interactive Kanban boards and evaluation rubrics.",
+      "A Vue 3 app that searches GitHub developers, then lets you shortlist, group, annotate, compare and score them. A Hono proxy calls the GitHub API, and Supabase stores each user's data behind Row Level Security.",
     year: "2026",
-    type: "Recruitment CRM Application",
+    type: "Developer Sourcing Tool",
     status: "LIVE APPLICATION",
     client: "Talent Acquisition & Engineering Teams",
     role: "Full-Stack Engineer & Frontend Architect",
@@ -723,17 +623,17 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
       {
         label: "Candidate Scoring",
         value: "6-Factor Algorithm",
-        detail: "Weights repositories, followers, PR counts, contribution density, age, and language breadth",
+        detail: "Weights repository quality, open-source activity, languages, community, recent activity and consistency",
       },
       {
         label: "Rate-Limit Protection",
         value: "Two-Tier Caching",
-        detail: "30-minute client cache + 5-minute Hono proxy cache with concurrency queue",
+        detail: "30-minute caches in the browser and the Hono proxy, plus a request queue",
       },
       {
         label: "Multi-Tenant Security",
         value: "Supabase RLS",
-        detail: "PostgreSQL Row Level Security isolating pipeline collections and candidate notes",
+        detail: "PostgreSQL Row Level Security isolating each user's collections and notes",
       },
       {
         label: "Skill Aggregation",
@@ -743,15 +643,15 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
     ],
     executiveSummary: {
       problem:
-        "Technical recruiters evaluate developers across disconnected browser tabs: GitHub profiles, LinkedIn pages, and private spreadsheets. Sourcing directly on GitHub triggers strict API rate limits, while manual evaluation introduces subjective bias and lost evaluation notes.",
+        "Technical recruiters evaluate developers across disconnected browser tabs: GitHub profiles, LinkedIn pages, and private spreadsheets. GitHub's API has strict rate limits, and notes kept by hand get lost.",
       solution:
-        "Developed a dedicated recruitment workspace that treats GitHub as the source of truth. Features a Hono backend proxy with PAT caching, a 6-factor candidate scoring rubric, side-by-side profile comparisons, and Supabase PostgreSQL persistence with Row Level Security.",
+        "Developed a dedicated recruitment workspace that treats GitHub as the source of truth. Features a Hono backend proxy with a server-side token and caching, a 6-factor candidate scoring rubric, side-by-side profile comparisons, and Supabase PostgreSQL persistence with Row Level Security.",
       outcome:
-        "Streamlined sourcing from discovery to candidate ranking. Recruiters can shortlist candidates, track pipeline stages in collections, take markdown notes with tags, and evaluate candidates using objective code metrics.",
+        "One place to search, shortlist, group, annotate, compare and score developers. A demo mode runs with no setup.",
     },
     architecture: {
       topology:
-        "Vue 3 single-page application served via Vite communicates with a Hono API proxy on Node. The proxy validates requests with Zod, applies rate-limiting, and queries the GitHub REST API using authenticated token pooling. User collections, notes, and pipelines persist to Supabase PostgreSQL secured by Row Level Security.",
+        "Vue 3 single-page application served via Vite communicates with a Hono API proxy on Node. The proxy validates requests with Zod, applies rate limiting, and queries the GitHub REST API with a server-side token. User collections and notes persist to Supabase PostgreSQL secured by Row Level Security.",
       stackDetails: [
         {
           category: "Frontend Framework",
@@ -781,25 +681,25 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
         problem:
           "GitHub API enforces a 60 req/hr unauthenticated limit or 5,000 req/hr authenticated limit, quickly exhausted during recruiter search sessions.",
         decision:
-          "Built a two-tier caching architecture: 30-minute client cache in localStorage and 5-minute memory cache in Hono, backed by a client concurrency queue (MAX_CONCURRENT=10).",
+          "Built a two-tier caching architecture: 30-minute in-memory caches in the browser (100 entries) and in Hono (200 entries), backed by a client concurrency queue (MAX_CONCURRENT=10).",
         impact:
-          "Reduced redundant external API calls by over 75% and prevented 403 Rate Limit Exceeded errors.",
+          "Repeat requests are served from cache, which saves GitHub API quota.",
       },
       {
         title: "6-Factor Weighted Scoring Model",
         problem:
           "Recruiters often evaluate GitHub profiles purely on vanity stars or follower counts, which do not reflect engineering depth.",
         decision:
-          "Engineered an algorithmic score (0 to 100) combining repository count (20%), follower traction (15%), pull request activity (25%), contribution consistency (20%), account tenure (10%), and language breadth (10%).",
+          "Score 0 to 100 from repository quality (20%), community engagement (20%), recent activity (20%), open-source activity (15%), project consistency (15%) and language diversity (10%).",
         impact:
-          "Provides an objective baseline ranking candidates into Emerging, Established, and Exceptional tiers.",
+          "A consistent baseline that places candidates in five ranks from Emerging to Exceptional.",
       },
       {
         title: "Supabase Row Level Security (RLS)",
         problem:
-          "Recruiter notes, candidate ratings, and custom pipelines contain sensitive hiring data that must never leak between accounts.",
+          "Recruiter notes, candidate ratings, and custom pipelines contain private hiring data that must never leak between accounts.",
         decision:
-          "Configured PostgreSQL Row Level Security policies where user_id = auth.uid() on all collections, notes, and saved searches.",
+          "Configured PostgreSQL Row Level Security policies where user_id = auth.uid() so each user reaches only their own rows.",
         impact:
           "Multi-tenant isolation is enforced directly by the database engine, preventing cross-tenant data exposure.",
       },
@@ -810,7 +710,7 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
         description:
           "Multi-parameter search filtering developers by location, primary language, follower count, and public repository counts.",
         technicalImplementation:
-          "Translates form parameters into GitHub search qualifiers with cursor pagination via Hono proxy.",
+          "Translates form parameters into GitHub search qualifiers with page-based results through the Hono proxy.",
       },
       {
         name: "Side-by-Side Candidate Comparison",
@@ -820,16 +720,16 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
           "Reads profile metrics from Pinia compare store and renders comparative metric rows with difference highlighting.",
       },
       {
-        name: "Candidate Pipeline Collections",
+        name: "Candidate Collections",
         description:
-          "Organizes sourced developers into custom pipeline stages (e.g. Backend Lead, Q2 Interns).",
+          "Organizes sourced developers into named groups (e.g. Backend Lead, Q2 Interns).",
         technicalImplementation:
-          "Persists collections and collection items to Supabase tables with optimistic UI updates.",
+          "Persists collections and collection items to Supabase tables.",
       },
       {
         name: "Markdown Notes & Tag Taxonomy",
         description:
-          "Allows hiring teams to log interview notes, candidate compensation expectations, and tags.",
+          "Allows hiring teams to keep Markdown notes and tags on each candidate.",
         technicalImplementation:
           "Provides in-browser markdown editor with real-time preview and tag indexing.",
       },
@@ -850,19 +750,19 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
           constraints: "PRIMARY KEY (id), FOREIGN KEY (user_id), RLS ENABLED",
         },
         {
-          table: "collection_items",
+          table: "collection_members",
           role: "Developer references associated with specific collections",
-          constraints: "UNIQUE (collection_id, github_login), FOREIGN KEY (collection_id)",
+          constraints: "FOREIGN KEY (collection_id), RLS ENABLED",
         },
         {
-          table: "developer_notes",
+          table: "notes",
           role: "Markdown notes and tags recorded for individual candidates",
           constraints: "PRIMARY KEY (id), FOREIGN KEY (user_id), RLS ENABLED",
         },
         {
           table: "saved_searches",
           role: "Saved search queries with JSONB filter parameters",
-          constraints: "FOREIGN KEY (user_id), JSONB filters column",
+          constraints: "FOREIGN KEY (user_id), JSONB filters column, RLS ENABLED",
         },
       ],
     },
@@ -878,9 +778,9 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
       summary:
         "Covered by Vitest unit tests for composables and utilities, Playwright end-to-end test suites, and live Vercel deployments.",
       checks: [
-        "Tested scoring algorithm against synthetic developer profiles to verify score boundary stability.",
-        "Verified Hono proxy rate-limiting middleware queues concurrent requests without memory leaks.",
-        "Confirmed Supabase RLS policies block unauthorized reads across separate test user sessions.",
+        "Playwright specs cover login, search, shortlist, collections, notes and saved searches.",
+        "Unit tests cover scoring, stores, the GitHub service and input sanitising.",
+        "Row Level Security is enabled on all 7 tables.",
         "Validated live demo deployment runs zero-config on Vercel with automated API rewrites.",
       ],
     },

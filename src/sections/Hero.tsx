@@ -66,7 +66,7 @@ export default function Hero() {
     <section
       id="hero"
       ref={heroRef}
-      className="vellum-section flex flex-col pt-28 sm:pt-36 pb-20"
+      className="vellum-section flex flex-col min-h-dvh print:min-h-0 pt-28 sm:pt-36 pb-20"
     >
       {/* Top chapter identifier */}
       <header
@@ -133,7 +133,7 @@ export default function Hero() {
           {/* Direct actions */}
           <div data-hero-actions className="flex flex-wrap gap-4 items-center">
             <a href="#/projects" className="vellum-btn-solid">
-              View Projects →
+              View Projects
             </a>
             <a
               href={`${import.meta.env.BASE_URL}cv-kevin-chansa.pdf`}
@@ -141,7 +141,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="vellum-btn-accent"
             >
-              Download CV (PDF) ↗
+              Download CV (PDF)
             </a>
           </div>
         </div>

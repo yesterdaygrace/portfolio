@@ -5,36 +5,31 @@ import { useSectionReveal } from "@/lib/useSectionReveal";
 export default function About() {
   const dossier = [
     {
-      num: "01",
       label: "Professional Focus",
       value: "Full-Stack & Backend Systems",
       detail:
         "Backend architecture, transactional databases, and resilient APIs",
     },
     {
-      num: "02",
       label: "Academic Foundation",
       value: "Universitas Kristen Satya Wacana (UKSW)",
       detail: "Bachelor of Computer Science / Informatics Engineering",
     },
     {
-      num: "03",
       label: "Primary Practice",
       value: "Financial Systems & Ledger Platforms",
       detail: "General Ledger, multi-module reconciliation & audit integrity",
     },
     {
-      num: "04",
       label: "Operating Base",
       value: profile.location,
       detail:
-        "Available for remote contracts, hybrid teams, and full-time roles",
+        "Open to full-time roles, remote or hybrid",
     },
     {
-      num: "05",
       label: "Availability",
       value: profile.availability,
-      detail: "Immediate start for product teams and high-impact engineering",
+      detail: "Currently at PT Sahabat Unggul International",
     },
   ];
 
@@ -48,7 +43,7 @@ export default function About() {
         <div className="@3xl:col-span-7">
           <span data-blur-block className="section-label">ABOUT · ENGINEERING PHILOSOPHY</span>
           <h2 className="section-title">
-            Engineering for durability over <em>transient trends</em>.
+            I build software meant to <em>last</em>.
           </h2>
 
           <div
@@ -57,17 +52,14 @@ export default function About() {
           >
             <p data-blur>
               I am an Informatics Engineering graduate from Universitas Kristen
-              Satya Wacana with over a year and five months of hands-on
-              production experience owning backend business logic, database
-              schemas, and web platform architecture.
+              Satya Wacana with 2+ years of shipping and maintaining
+              business software. I now work at PT Sahabat Unggul International.
             </p>
             <p data-blur>
               My primary field work centers on replacing brittle legacy
               workflows with auditable software systems. At Dana Pensiun Sekolah
-              Kristen, I single-handedly replaced a decade-old DOS financial
-              administration tool with an auditable multi-user platform,
-              handling general ledger, journal processing, bank reconciliations,
-              and executive reporting.
+              Kristen, that system covers general ledger, journal processing,
+              bank reconciliation and executive reporting for multiple users.
             </p>
             <p data-blur>
               Whether structuring PostgreSQL and MySQL schemas for complex audit
@@ -90,11 +82,8 @@ export default function About() {
 
             <div className="divide-y divide-[var(--c-border)]">
               {dossier.map((item) => (
-                <div data-blur-block key={item.num} className="py-4 first:pt-0 last:pb-0">
+                <div data-blur-block key={item.label} className="py-4 first:pt-0 last:pb-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="font-mono text-xs text-[var(--c-accent)]">
-                      {item.num}.
-                    </span>
                     <span
                       className="font-mono text-[13px] uppercase tracking-wider"
                       style={{ color: "var(--c-accent)" }}
@@ -117,16 +106,6 @@ export default function About() {
                 </div>
               ))}
             </div>
-          </div>
-
-          <div data-blur-block className="bg-[var(--c-bg-mid)] border border-[var(--c-border)] p-5">
-            <span className="font-mono text-[13px] uppercase tracking-wider text-[var(--c-emphasis)] block mb-1 font-semibold">
-              Primary Focus Area
-            </span>
-            <p className="font-sans text-xs text-[var(--c-fg)] leading-relaxed">
-              Fullstack application architecture, transactional database
-              normalization, and automated Linux server administration.
-            </p>
           </div>
         </div>
       </div>

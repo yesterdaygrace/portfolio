@@ -50,13 +50,13 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "cinemasystem",
-    badge: "CONCURRENCY ENGINE · 2026",
-    title: "CinemaSystem: High-Concurrency Cinema Ticketing API",
+    badge: "BACKEND ASSESSMENT · 2026",
+    title: "CinemaSystem: Cinema Schedule API",
     description:
-      "High-throughput online cinema ticketing backend in Go with Gin and PostgreSQL. Prevents double-booking race conditions during seat reservation using PostgreSQL GiST range exclusion constraints (btree_gist) and distributed Redis Redlock locking, accompanied by an interactive auditorium booking console.",
-    tech: ["Go", "Gin", "PostgreSQL (btree_gist)", "Redis (Redlock)", "GORM", "Docker"],
+      "A Go REST API with Gin, GORM and PostgreSQL for managing screening schedules, with JWT roles and overlap protection through a btree_gist exclusion constraint. Built for a technical assessment; seat booking is designed, not implemented.",
+    tech: ["Go", "Gin", "GORM", "PostgreSQL (btree_gist)", "JWT", "Docker Compose"],
     year: "2026",
-    type: "Distributed Ticketing Engine",
+    type: "Backend API",
     thumbnail: `${import.meta.env.BASE_URL}cinemasystem-dashboard.png`,
     thumbnailWebp: `${import.meta.env.BASE_URL}cinemasystem-dashboard.webp`,
     githubUrl: "https://github.com/yesterdaygrace/CinemaSystem",
@@ -66,12 +66,12 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     id: "devscout",
     badge: "FEATURED APPLICATION · 2026",
-    title: "DevScout: Developer Recruitment CRM & Scoring",
+    title: "DevScout: Developer Sourcing & Comparison",
     description:
-      "An end-to-end recruitment CRM for sourcing, evaluating, and tracking candidate pipelines with GitHub developer data as the source of truth. Built with domain-driven workflows rather than generic demo CRUD, featuring interactive Kanban boards and evaluation rubrics.",
-    tech: ["Laravel", "Vue.js 3", "MySQL", "Tailwind CSS", "REST API"],
+      "Search GitHub developers, then shortlist, group, annotate, compare and score them. Vue 3 with a Hono proxy for the GitHub API, and Supabase with Row Level Security for each user's data.",
+    tech: ["Vue 3", "TypeScript", "Hono", "Supabase", "Tailwind CSS"],
     year: "2026",
-    type: "Recruitment CRM Application",
+    type: "Developer Sourcing Tool",
     thumbnail: `${import.meta.env.BASE_URL}devscout-dashboard.png`,
     thumbnailWebp: `${import.meta.env.BASE_URL}devscout-dashboard.webp`,
     demoUrl: "https://dev-scout-lac.vercel.app",
@@ -147,7 +147,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
       <header className="section-header">
         <span className="section-label">FLAGSHIP SOFTWARE · 2026</span>
         <h1 className="section-title">
-          Selected work, <em>tested in production</em>.
+          Selected <em>work</em>.
         </h1>
         <p className="section-description">
           Production systems, database designs, and the applications built on
@@ -181,7 +181,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                 onClick={(e) => handleProjectClick(lead.id, e)}
                 className="vellum-btn-solid cursor-pointer"
               >
-                Case study &amp; architecture →
+                Case study &amp; architecture
               </a>
               {lead.githubUrl && (
                 <a
@@ -253,7 +253,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                     onClick={(e) => handleProjectClick(project.id, e)}
                     className="inline-flex items-center min-h-11 text-[var(--c-fg)] hover:text-[var(--c-emphasis)]"
                   >
-                    Case study →
+                    Case study
                   </a>
                   {project.demoUrl && (
                     <a

@@ -2,16 +2,35 @@ import type { Experience } from "@/types";
 
 export const experiences: Experience[] = [
   {
+    id: "junior-se",
+    role: "Junior Software Engineer",
+    company: "PT Sahabat Unggul International",
+    period: "Oct 2026 – Present",
+    location: "Indonesia",
+    type: "Contract",
+    current: true,
+    highlights: [
+      "Maintain and extend **SUI APPS V2.0**, the factory's internal web and desktop applications.",
+      "Work with Human Resources, Production, Finance and Warehouse to gather requirements and improve the system.",
+    ],
+    description: [
+      "Manage **MySQL/MariaDB** databases: backups, query optimization and performance monitoring.",
+      "Support **Linux** servers: **Docker** containers, Apache and MySQL services, and system logs.",
+      "Maintain technical documentation for code changes, system updates and operating procedures.",
+    ],
+    tech: ["MySQL", "MariaDB", "Docker", "Apache", "Linux"],
+  },
+  {
     id: "fullstack-dev",
     role: "Fullstack Web Developer",
     company: "Dana Pensiun Sekolah Kristen",
     period: "Aug 2024 – Dec 2025",
     location: "Remote",
-    type: "Contract",
+    type: "Internship",
     current: false,
     metrics: [
-      { value: "30–40%", label: "Operational Efficiency" },
-      { value: "25–30%", label: "Reduced Errors" },
+      { value: "30–40%", label: "Operational Efficiency (self-reported)" },
+      { value: "25–30%", label: "Reduced Errors (self-reported)" },
       { value: "0",      label: "Production Downtime" },
     ],
     highlights: [
@@ -41,7 +60,8 @@ export const experiences: Experience[] = [
     location: "On-site",
     type: "Part-time",
     highlights: [
-      "Delivered programming fundamentals and computer science labs to undergraduate students.",
+      "Supported 4 web development classes with 100+ students, teaching HTML, CSS, PHP and MySQL fundamentals.",
+      "Reviewed 400+ coding assignments for logic, structure and best practices.",
       "Conducted one-on-one debugging sessions — applying root cause analysis to identify conceptual gaps vs. implementation errors.",
     ],
     description: [

@@ -13,37 +13,20 @@ export default function TechStack() {
       <header className="section-header">
         <span className="section-label">CAPABILITIES &amp; PRODUCTION STACK</span>
         <h2 className="section-title">
-          Tools selected for <em>reliability</em>, not novelty.
+          The tools I <em>use</em>.
         </h2>
         <p className="section-description">
-          A grounded stack focused on transactional data integrity, server-side
-          predictability, and accessible web client interfaces.
+          The languages, frameworks and tools from my work and projects.
         </p>
       </header>
 
       {/* 2x2 Ledger Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 @3xl:gap-12 border-t border-[var(--c-border)] pt-8">
-        {skillCategories.map((cat, idx) => (
+        {skillCategories.map((cat) => (
           <div
             key={cat.id}
             className="flex flex-col border-b border-[var(--c-border)] pb-8"
           >
-            {/* Category header */}
-            <div className="flex items-baseline justify-between mb-3">
-              <span
-                className="font-mono text-xs uppercase tracking-widest font-semibold"
-                style={{ color: "var(--c-emphasis)" }}
-              >
-                DISCIPLINE 0{idx + 1}
-              </span>
-              <span
-                className="font-mono text-[13px] tracking-wider uppercase"
-                style={{ color: "var(--c-accent)" }}
-              >
-                {cat.skills.length} COMPETENCIES
-              </span>
-            </div>
-
             <div className="flex items-center gap-3 mb-2">
               <span
                 className="w-8 h-8 border border-[var(--c-border)] bg-[var(--c-bg-mid)] flex items-center justify-center flex-shrink-0 text-[#F7F1E2]"
@@ -67,19 +50,13 @@ export default function TechStack() {
               {cat.description}
             </p>
 
-            {/* Numbered Skill Items with SVG Logo */}
-            <ul className="space-y-1 font-sans text-sm">
-              {cat.skills.map((skill, sIdx) => (
+            {/* Skills as a wrapping row */}
+            <ul className="flex flex-wrap gap-x-5 gap-y-3 font-sans text-sm border-t border-[var(--c-border)] pt-4">
+              {cat.skills.map((skill) => (
                 <li
                   key={skill.name}
-                  className="flex items-center gap-3 py-2 border-t border-[var(--c-border)] group"
+                  className="flex items-center gap-2 group"
                 >
-                  <span
-                    className="font-mono text-xs flex-shrink-0 w-6"
-                    style={{ color: "var(--c-accent)" }}
-                  >
-                    {String(sIdx + 1).padStart(2, "0")}.
-                  </span>
                   <span
                     className="w-5 h-5 flex-shrink-0 flex items-center justify-center text-[#F7F1E2]"
                     style={{ color: "#F7F1E2" }}
