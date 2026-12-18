@@ -4,8 +4,8 @@ import { SOCIAL_LINKS } from "@/layout/Navbar";
 const base = import.meta.env.BASE_URL;
 
 export default function ProfileSidebar({ home }: { home: boolean }) {
-  // 189px = where the name starts on the cover, just under the "Curriculum Vitae" rule (96 padding + 29 header + 64 gap).
-  const offset = home ? "lg:mt-[189px]" : "lg:mt-24";
+  // 189px = where the name starts on a short cover; the cover is centred, so add half its spare height (677px = padding + content).
+  const offset = home ? "lg:mt-[calc(189px+max(0px,(100dvh-677px)/2))]" : "lg:mt-24";
   return (
     <aside
       aria-label="Profile and social links"

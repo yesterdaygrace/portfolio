@@ -1,8 +1,3 @@
-export interface ExperienceMetric {
-  value: string
-  label: string
-}
-
 export interface Experience {
   id: string
   role: string
@@ -11,11 +6,10 @@ export interface Experience {
   period: string
   location: string
   type: 'Full-time' | 'Part-time' | 'Contract' | 'Internship'
+  summary: string
   description: string[]
   tech: string[]
   current?: boolean
-  metrics?: ExperienceMetric[]
-  highlights?: string[]
 }
 
 export interface SkillItem {

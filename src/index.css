@@ -192,8 +192,8 @@
 .vellum-section {
   width: min(100% - var(--gutter-desktop), 1200px);
   margin-inline: auto;
-  padding-top: var(--space-9);
-  padding-bottom: var(--space-9);
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-7);
   scroll-margin-top: 4.5rem;
   position: relative;
 }
@@ -201,8 +201,21 @@
 @media (max-width: 768px) {
   .vellum-section {
     width: min(100% - var(--gutter-mobile), 1200px);
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+}
+
+/* The first section of a page also has to clear the fixed navbar. */
+#hero,
+#projects {
+  padding-top: var(--space-9);
+}
+
+@media (max-width: 768px) {
+  #hero,
+  #projects {
     padding-top: var(--space-8);
-    padding-bottom: var(--space-8);
   }
 }
 

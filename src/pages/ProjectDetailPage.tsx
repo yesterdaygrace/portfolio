@@ -1,6 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { ProjectCaseStudy, PROJECT_CASE_STUDIES } from "@/data/projectCaseStudies";
 import { AccentRule } from "@/components/vellum/VellumComponents";
+import { gsap } from "@/lib/motion";
+import { revealTitle } from "@/lib/useSectionReveal";
 
 interface ProjectDetailPageProps {
   project?: ProjectCaseStudy;
@@ -25,6 +27,15 @@ export default function ProjectDetailPage({
     return () => {
       document.title = originalTitle;
     };
+  }, [project]);
+
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () =>
+      titleRef.current ? revealTitle(titleRef.current) : undefined,
+    );
+    return () => mm.revert();
   }, [project]);
 
   if (!project) {
@@ -114,7 +125,8 @@ export default function ProjectDetailPage({
             <span className="text-[var(--c-fg-3)]">{project.status}</span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-normal leading-[1.1] tracking-tight">
+          {/* key: revealTitle rewrites the markup, so each project needs a fresh node */}
+          <h1 key={project.id} ref={titleRef} className="font-display text-3xl sm:text-5xl lg:text-6xl font-normal leading-[1.1] tracking-tight">
             {project.title}
           </h1>
 

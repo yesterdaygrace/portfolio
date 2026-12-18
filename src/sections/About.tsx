@@ -1,35 +1,22 @@
 import { useRef } from "react";
-import { profile } from "@/data/profile";
 import { useSectionReveal } from "@/lib/useSectionReveal";
 
 export default function About() {
   const dossier = [
     {
-      label: "Professional Focus",
-      value: "Full-Stack & Backend Systems",
-      detail:
-        "Backend architecture, transactional databases, and resilient APIs",
+      label: "Core Skills",
+      value: "System design, database design, API security",
+      detail: "Transactions, role-based access, Row Level Security, JWT",
     },
     {
-      label: "Academic Foundation",
+      label: "Education",
       value: "Universitas Kristen Satya Wacana (UKSW)",
       detail: "Bachelor of Computer Science / Informatics Engineering",
     },
     {
-      label: "Primary Practice",
-      value: "Financial Systems & Ledger Platforms",
-      detail: "General Ledger, multi-module reconciliation & audit integrity",
-    },
-    {
-      label: "Operating Base",
-      value: profile.location,
-      detail:
-        "Open to full-time roles, remote or hybrid",
-    },
-    {
-      label: "Availability",
-      value: profile.availability,
-      detail: "Currently at PT Sahabat Unggul International",
+      label: "Current Role",
+      value: "Junior Software Engineer",
+      detail: "PT Sahabat Unggul International",
     },
   ];
 
@@ -38,12 +25,12 @@ export default function About() {
 
   return (
     <section id="about" ref={sectionRef} className="vellum-section">
-      <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-12 @3xl:gap-16 items-start mb-16">
+      <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-12 @3xl:gap-16 items-start">
         {/* Left Column: Thesis & Background (7 cols) */}
         <div className="@3xl:col-span-7">
           <span data-blur-block className="section-label">ABOUT · ENGINEERING PHILOSOPHY</span>
           <h2 className="section-title">
-            I build software meant to <em>last</em>.
+            Engineering for <em>reliability, security and growth</em>.
           </h2>
 
           <div
@@ -51,21 +38,23 @@ export default function About() {
             style={{ color: "var(--c-fg-2)" }}
           >
             <p data-blur>
-              I am an Informatics Engineering graduate from Universitas Kristen
-              Satya Wacana with 2+ years of shipping and maintaining
-              business software. I now work at PT Sahabat Unggul International.
+              I am a Junior Software Engineer at PT Sahabat Unggul
+              International, where I maintain the factory's internal web and
+              desktop applications and their databases. I studied Informatics
+              Engineering at Universitas Kristen Satya Wacana and have 2+ years
+              of experience shipping and maintaining business software.
             </p>
             <p data-blur>
-              My primary field work centers on replacing brittle legacy
-              workflows with auditable software systems. At Dana Pensiun Sekolah
-              Kristen, that system covers general ledger, journal processing,
-              bank reconciliation and executive reporting for multiple users.
+              At Dana Pensiun Sekolah Kristen, I replaced a DOS-based finance
+              tool with an audited web system for multiple users, covering the
+              general ledger, journal processing, bank reconciliation and
+              executive reporting, with role-based access.
             </p>
             <p data-blur>
-              Whether structuring PostgreSQL and MySQL schemas for complex audit
-              trails, configuring Nginx reverse proxies with SSL/TLS on Debian,
-              or architecting recruiting CRMs with Laravel and Vue 3, my focus
-              is predictable reliability and maintainable simplicity.
+              I design for correctness first, then growth: clear schemas,
+              transactions and row-level locking where data must not drift,
+              caching and rate limiting where traffic needs it, and access
+              control enforced on the server and in the database.
             </p>
           </div>
         </div>

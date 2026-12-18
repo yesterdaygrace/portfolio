@@ -177,7 +177,7 @@ Strictly square: radius 0 on buttons, cards, chips and even the scrollbar thumb.
 Fixed top bar with blur and a bottom hairline; italic Cormorant wordmark; DM Sans 14px 500 links with transparent borders that appear on hover/active; a small outline CTA and terracotta social icons. Below 768px it becomes a drop-down drawer (220ms ease-out-expo) with hairline-separated rows and terracotta → arrows.
 
 ### Section Header (signature)
-Mono terracotta label → Cormorant headline (with optional italic emphasis) → 20px DM Sans lead. On desktop, the headline sharpens word by word as you scroll (blur 4px → 0, slight 3° rotation settling); everything else fades and rises once.
+Mono terracotta label → Cormorant headline (with optional italic emphasis) → 20px DM Sans lead. Every page and section title sharpens word by word once as it enters (blur 4px → 0, slight 3° rotation settling), on all screen sizes; everything else fades and rises once.
 
 ## Do's and Don'ts
 

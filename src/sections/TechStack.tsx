@@ -20,8 +20,8 @@ export default function TechStack() {
         </p>
       </header>
 
-      {/* 2x2 Ledger Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 @3xl:gap-12 border-t border-[var(--c-border)] pt-8">
+      {/* Two columns only when the content column is wide enough for the tiles */}
+      <div className="grid grid-cols-1 @3xl:grid-cols-2 gap-8 @3xl:gap-12 border-t border-[var(--c-border)] pt-8">
         {skillCategories.map((cat) => (
           <div
             key={cat.id}
@@ -50,23 +50,22 @@ export default function TechStack() {
               {cat.description}
             </p>
 
-            {/* Skills as a wrapping row */}
-            <ul className="flex flex-wrap gap-x-5 gap-y-3 font-sans text-sm border-t border-[var(--c-border)] pt-4">
+            {/* Five icon tiles per category */}
+            <ul className="grid grid-cols-3 min-[360px]:grid-cols-5 gap-1 sm:gap-3 font-sans border-t border-[var(--c-border)] pt-4">
               {cat.skills.map((skill) => (
                 <li
                   key={skill.name}
-                  className="flex items-center gap-2 group"
+                  className="flex flex-col items-center gap-2 min-w-0 group"
                 >
                   <span
-                    className="w-5 h-5 flex-shrink-0 flex items-center justify-center text-[#F7F1E2]"
-                    style={{ color: "#F7F1E2" }}
+                    className="w-full max-w-16 aspect-square flex items-center justify-center border border-[var(--c-border)] bg-[var(--c-bg-mid)] group-hover:border-[var(--c-accent)] transition-colors duration-150"
                     aria-hidden="true"
                   >
-                    <SkillLogo name={skill.name} size={16} color="#F7F1E2" />
+                    <SkillLogo name={skill.name} size={32} color="#F7F1E2" />
                   </span>
                   <span
                     style={{ color: "var(--c-fg)" }}
-                    className="font-medium text-sm leading-snug group-hover:text-[var(--c-emphasis)] transition-colors duration-150"
+                    className="font-medium text-[11px] sm:text-xs tracking-tight leading-snug text-center break-words max-w-full group-hover:text-[var(--c-emphasis)] transition-colors duration-150"
                   >
                     {skill.name}
                   </span>

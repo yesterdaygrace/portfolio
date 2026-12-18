@@ -110,7 +110,7 @@ function App() {
         </div>
         {/* Contact is outside the sidebar's grid, so the sticky profile stops at the end of Tech Stack and scrolls up with it. */}
         {route.view === "home" && (
-          <div className="@container min-w-0 lg:mr-[308px] lg:min-h-[calc(100dvh-2.75rem)]">
+          <div className="@container min-w-0">
             {sections.filter(({ id }) => id === "contact").map(({ id, Component }) => (
               <SectionTransition key={id} id={id}>
                 <Component />

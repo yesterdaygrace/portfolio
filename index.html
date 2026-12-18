@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kevin Van Diesel Chansa | Software Engineer</title>
-    <meta name="description" content="Software Engineer portfolio featuring live repositories, open-source work, and project breakdowns from GitHub." />
+    <meta name="description" content="Software engineer focused on backend and system design: reliable, secure business software, from a pension fund finance system to open-source projects." />
     <meta name="theme-color" content="#2A3870" />
     <meta name="robots" content="index, follow" />
 
@@ -21,7 +21,7 @@
     <meta property="og:url" content="https://yesterdaygrace.github.io/portfolio/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Kevin Van Diesel Chansa | Software Engineer" />
-    <meta property="og:description" content="Full-stack engineer shipping practical software: pension platform migration, DevScout recruitment CRM, and live open-source work from GitHub." />
+    <meta property="og:description" content="Software engineer focused on backend and system design: reliable, secure business software, from a pension fund finance system to open-source projects." />
     <meta property="og:image" content="https://yesterdaygrace.github.io/portfolio/portrait.jpeg" />
     <meta property="og:image:alt" content="Portrait of Kevin Van Diesel Chansa" />
     <meta property="og:site_name" content="Kevin Van Diesel Chansa — Portfolio" />
@@ -29,7 +29,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Kevin Van Diesel Chansa | Software Engineer" />
-    <meta name="twitter:description" content="Full-stack engineer shipping practical software: pension platform migration, DevScout recruitment CRM, and live open-source work from GitHub." />
+    <meta name="twitter:description" content="Software engineer focused on backend and system design: reliable, secure business software, from a pension fund finance system to open-source projects." />
     <meta name="twitter:image" content="https://yesterdaygrace.github.io/portfolio/portrait.jpeg" />
 
     <!-- Structured data -->
@@ -94,6 +94,14 @@
     </noscript>
   </head>
   <body class="dark">
+    <!-- Intro progress line; main.tsx renders the app when it finishes. -->
+    <style>
+      #loader { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: #2E3344; }
+      #loader div { width: min(240px, 60vw); height: 2px; background: #F3C8B4; transform-origin: left; animation: loader-fill 1s cubic-bezier(0.65, 0, 0.35, 1) both; }
+      @keyframes loader-fill { from { transform: scaleX(0); } }
+      @media (prefers-reduced-motion: reduce) { #loader { display: none; } }
+    </style>
+    <div id="loader" aria-hidden="true"><div></div></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

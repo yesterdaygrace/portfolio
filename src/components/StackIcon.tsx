@@ -1,7 +1,10 @@
-import { Server, Database, Globe, Monitor, ShieldCheck, Terminal, Code2 } from "lucide-react";
+import { Server, Database, Globe, Monitor, ShieldCheck, Terminal, Code2, Drama, ScanSearch, SquareTerminal } from "lucide-react";
 import { BRAND_PATHS } from "./brandPaths";
 
 const BRAND_COLOR = "#F7F1E2";
+
+// No brand path for these: a symbol of what the tool does.
+const SYMBOLS: Record<string, typeof Code2> = { Playwright: Drama, Semgrep: ScanSearch, Herdr: SquareTerminal };
 
 /** Brand logo for a tool; tools without one get a generic code icon. */
 export function SkillLogo({
@@ -17,7 +20,8 @@ export function SkillLogo({
 }) {
   const path = BRAND_PATHS[name];
   if (!path) {
-    return <Code2 size={size} color={color} strokeWidth={1.8} className={className} aria-hidden="true" />;
+    const Symbol = SYMBOLS[name] ?? Code2;
+    return <Symbol size={size} color={color} strokeWidth={1.8} className={className} aria-hidden="true" />;
   }
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>

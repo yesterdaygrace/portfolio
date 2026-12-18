@@ -11,10 +11,10 @@ export default function Contact() {
     <section
       id="contact"
       ref={sectionRef}
-      className="vellum-section"
+      className="vellum-section flex flex-col justify-center items-center text-center min-h-[calc(100dvh-2.75rem)] pt-14! pb-0!"
     >
       <div>
-        <header className="section-header max-w-4xl">
+        <header className="section-header max-w-4xl mx-auto flex flex-col items-center">
           <span className="section-label">CONNECT</span>
           <h2 className="section-title">
             Let’s build something <em>durable</em>.
@@ -29,7 +29,7 @@ export default function Contact() {
         </header>
 
         {/* Action buttons */}
-        <div className="flex flex-wrap gap-3 items-center mb-16">
+        <div className="flex flex-wrap gap-3 items-center justify-center">
           <a href={`mailto:${profile.email}`} className="vellum-btn-solid">
             Send an Email
           </a>

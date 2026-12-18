@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { AccentRule } from "@/components/vellum/VellumComponents";
 import { gsap } from "@/lib/motion";
-import { splitWords } from "@/lib/splitWords";
+import { revealTitle } from "@/lib/useSectionReveal";
 
 export default function Hero() {
   const facts = [
@@ -34,26 +34,8 @@ export default function Hero() {
           },
         );
 
-        // Headline: words rise in one by one, un-blurring as they land.
         const title = heroRef.current?.querySelector<HTMLElement>("[data-hero-title]");
-        let restoreTitle: (() => void) | undefined;
-        if (title) {
-          const { words, restore } = splitWords(title);
-          restoreTitle = restore;
-          gsap.from(words, {
-            y: 60,
-            opacity: 0,
-            filter: "blur(10px)",
-            rotate: 4,
-            transformOrigin: "0% 100%",
-            duration: 0.9,
-            stagger: 0.1,
-            delay: 0.1,
-            ease: "expo.out",
-            clearProps: "transform,opacity,filter",
-          });
-        }
-        return () => restoreTitle?.();
+        return title ? revealTitle(title) : undefined;
       }, heroRef);
 
       return () => ctx.revert();
@@ -66,7 +48,7 @@ export default function Hero() {
     <section
       id="hero"
       ref={heroRef}
-      className="vellum-section flex flex-col min-h-dvh print:min-h-0 pt-28 sm:pt-36 pb-20"
+      className="vellum-section flex flex-col justify-center min-h-dvh print:min-h-0 pt-28 sm:pt-36 pb-20"
     >
       {/* Top chapter identifier */}
       <header
@@ -78,7 +60,7 @@ export default function Hero() {
           className="font-mono text-xs uppercase tracking-widest font-medium"
           style={{ color: "var(--c-accent)" }}
         >
-          Curriculum Vitae · Software Engineer
+          Software Engineer · Backend & System Design
         </span>
       </header>
 
@@ -98,9 +80,9 @@ export default function Hero() {
             data-hero-lead
             className="hero-description"
           >
-            Building <em>practical software</em> that replaces legacy
-            workarounds. I single-handedly replaced a decade-old DOS ledger
-            for a pension fund and shipped it to production.
+            I design and build <em>business systems</em> that stay correct and
+            secure as they grow. I replaced a decade-old DOS ledger for a
+            pension fund with a web system now in production.
           </p>
 
           <div data-hero-rule>
