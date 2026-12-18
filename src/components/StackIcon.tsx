@@ -1,10 +1,10 @@
-import { Server, Database, Globe, Monitor, ShieldCheck, Terminal, Code2, Drama, ScanSearch, SquareTerminal } from "lucide-react";
+import { Server, Database, Globe, Monitor, ShieldCheck, Terminal, Code2, Drama, ScanSearch } from "lucide-react";
 import { BRAND_PATHS } from "./brandPaths";
 
 const BRAND_COLOR = "#F7F1E2";
 
 // No brand path for these: a symbol of what the tool does.
-const SYMBOLS: Record<string, typeof Code2> = { Playwright: Drama, Semgrep: ScanSearch, Herdr: SquareTerminal };
+const SYMBOLS: Record<string, typeof Code2> = { Playwright: Drama, Semgrep: ScanSearch };
 
 /** Brand logo for a tool; tools without one get a generic code icon. */
 export function SkillLogo({

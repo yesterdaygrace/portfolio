@@ -79,7 +79,7 @@ export const skillCategories: SkillCategory[] = [
     color: 'purple',
     skills: [
       { name: 'Neovim' },
-      { name: 'Herdr' },
+      { name: 'Claude Code' },
       { name: 'Fedora' },
       { name: 'Brave' },
       { name: 'Ghostty' },
