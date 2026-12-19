@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Portrait } from "@/layout/ProfileSidebar";
 import { AccentRule } from "@/components/vellum/VellumComponents";
 import { gsap } from "@/lib/motion";
 import { revealTitle } from "@/lib/useSectionReveal";
@@ -48,7 +49,7 @@ export default function Hero() {
     <section
       id="hero"
       ref={heroRef}
-      className="vellum-section flex flex-col justify-center lg:min-h-dvh print:min-h-0 pt-8 lg:pt-36 pb-20"
+      className="vellum-section flex flex-col justify-center min-h-dvh print:min-h-0 pt-28 sm:pt-36 pb-20"
     >
       {/* Top chapter identifier */}
       <header
@@ -68,6 +69,8 @@ export default function Hero() {
       <div className="flex flex-col items-start">
         {/* Name & Credentials */}
         <div className="flex flex-col items-start">
+          <Portrait className="lg:hidden mb-8" />
+
           <h1
             data-hero-title
             className="hero-title not-italic"
