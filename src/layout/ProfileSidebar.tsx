@@ -9,9 +9,9 @@ export default function ProfileSidebar({ home }: { home: boolean }) {
   return (
     <aside
       aria-label="Profile and social links"
-      className={`animate-in fade-in slide-in-from-right-8 duration-700 motion-reduce:animate-none w-full max-w-[280px] mx-auto pt-10 lg:pt-0 ${offset} lg:self-start lg:mb-[92px] lg:sticky lg:top-20 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto`}
+      className={`animate-in fade-in slide-in-from-right-8 duration-700 motion-reduce:animate-none contents lg:block w-full max-w-[280px] mx-auto ${offset} lg:self-start lg:mb-[92px] lg:sticky lg:top-20 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto`}
     >
-      <div className="w-48 h-48 mx-auto rounded-full overflow-hidden border border-[var(--c-border)]">
+      <div className={`${home ? "order-first mt-20 lg:mt-0" : "mt-10 lg:mt-0"} shrink-0 w-48 h-48 mx-auto rounded-full overflow-hidden border border-[var(--c-border)]`}>
         <picture>
           <source type="image/webp" srcSet={`${base}portrait-320w.webp 320w, ${base}portrait-640w.webp 640w`} sizes="216px" />
           <img
@@ -25,8 +25,8 @@ export default function ProfileSidebar({ home }: { home: boolean }) {
         </picture>
       </div>
 
-      <p className="mt-6 mb-2 font-sans text-sm font-semibold">Reach me</p>
-      <ul className="font-sans text-sm divide-y divide-[var(--c-border)] border-b border-[var(--c-border)]">
+      <p className="w-full max-w-[280px] mx-auto mt-6 mb-2 font-sans text-sm font-semibold">Reach me</p>
+      <ul className="w-full max-w-[280px] mx-auto font-sans text-sm divide-y divide-[var(--c-border)] border-b border-[var(--c-border)]">
         {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
           <li key={label}>
             <a

@@ -48,7 +48,7 @@ export default function Hero() {
     <section
       id="hero"
       ref={heroRef}
-      className="vellum-section flex flex-col justify-center min-h-dvh print:min-h-0 pt-28 sm:pt-36 pb-20"
+      className="vellum-section flex flex-col justify-center lg:min-h-dvh print:min-h-0 pt-8 lg:pt-36 pb-20"
     >
       {/* Top chapter identifier */}
       <header
