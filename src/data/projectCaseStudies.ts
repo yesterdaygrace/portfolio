@@ -44,10 +44,11 @@ export interface ProjectCaseStudy {
   client: string;
   role: string;
   tech: string[];
-  thumbnail: string;
+  thumbnail?: string;
   thumbnailWebp?: string;
-  imgWidth: number;
-  imgHeight: number;
+  imgWidth?: number;
+  imgHeight?: number;
+  imgFit?: "cover" | "contain";
   demoUrl?: string;
   githubUrl?: string;
   stats: ProjectStat[];
@@ -961,6 +962,478 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
         "Tested REST CRUD endpoints verifying 200, 201, 400, and 404 HTTP status responses.",
         "Verified database foreign key cascade behavior upon note deletion.",
         "Confirmed Docker container starts cleanly with healthy status under 30MB memory.",
+      ],
+    },
+  },
+  {
+    id: "inventra",
+    badge: "FULL-STACK SYSTEM · 2026",
+    figNumber: "FIG 06",
+    figCaption: "TRANSACTION & MOVEMENT LEDGER VIEW",
+    title: "Inventra: Multi-Warehouse Inventory Management",
+    subtitle:
+      "Vertical-slice Go/PostgreSQL inventory engine with row-locked movements, append-only ledger, idempotency keys, and 4-role RBAC",
+    description:
+      "Multi-warehouse inventory platform built with Go 1.24 (Gin, GORM), PostgreSQL 17, and React 19. Features row-locked stock receive/issue/transfer operations, an append-only ledger with window-function running balances, idempotency keys, reservations with lazy expiry, 4-role RBAC, and CSV reports. Adjustments and cycle-count approval workflows exist on the API; dedicated UI screens are planned.",
+    year: "2026",
+    type: "Full-Stack Inventory Platform",
+    status: "ACTIVE DEVELOPMENT",
+    client: "Personal Portfolio Project",
+    role: "Full-Stack & Backend Engineer",
+    tech: [
+      "Go 1.24",
+      "Gin",
+      "GORM",
+      "PostgreSQL 17",
+      "React 19",
+      "TypeScript 5.7",
+      "TanStack Query 5",
+      "Docker Compose",
+    ],
+    thumbnail: `${import.meta.env.BASE_URL}inventra-dashboard.png`,
+    thumbnailWebp: `${import.meta.env.BASE_URL}inventra-dashboard.webp`,
+    imgWidth: 1905,
+    imgHeight: 1120,
+    githubUrl: "https://github.com/yesterdaygrace/Inventra",
+    stats: [
+      {
+        label: "Backend Modules",
+        value: "10+ Vertical Slices",
+        detail: "Auth, product, category, warehouses, inventory, adjustment, cyclecount, dashboard, report, activitylog",
+      },
+      {
+        label: "Migrations",
+        value: "13 SQL Pairs",
+        detail: "Embedded golang-migrate schema evolution covering ledger, reservations, adjustments, and cycle counts",
+      },
+      {
+        label: "RBAC Roles",
+        value: "4 Roles",
+        detail: "ADMIN (20 perms), WAREHOUSE_MANAGER (15), STAFF (10), and VIEWER (6) enforced via middleware",
+      },
+      {
+        label: "Concurrency Guard",
+        value: "FOR UPDATE + Keys",
+        detail: "Row-level locking plus 24h hashed Idempotency-Key deduplication on stock mutations",
+      },
+    ],
+    executiveSummary: {
+      problem:
+        "Inventory apps often lose accuracy under concurrent stock-outs, duplicated retries, or direct edits to stored balance columns without an auditable history.",
+      solution:
+        "Built a vertical-slice Go/Gin API backed by PostgreSQL 17 with transactional row locking, an append-only inventory_ledger, lazy reservation expiry, rotating JWT refresh families, and a React 19 / TanStack Query web workspace.",
+      outcome:
+        "Core catalog, warehouse, inventory movement, reporting, user management, and audit log screens are wired end-to-end. Adjustment and cycle-count approval routes exist on the backend, while their dedicated UI pages and later roadmap phases (batches, expiry/FEFO, WAC/FIFO costing, reorder planning) remain unbuilt.",
+    },
+    architecture: {
+      topology:
+        "React 19 SPA (Vite, TanStack Query, React Router 7, Tailwind CSS 4) → Go 1.24 / Gin REST API (/api/v1, /healthz, /swagger) → Router → Handler → Service → Repository (GORM/pgx) → PostgreSQL 17.",
+      stackDetails: [
+        {
+          category: "Backend API",
+          tech: "Go 1.24, Gin 1.11, GORM 1.31, Zap, Viper, Swaggo",
+          rationale: "Strict one-way layering per vertical slice keeps domain logic testable and decoupled from HTTP transport.",
+        },
+        {
+          category: "Database & Migrations",
+          tech: "PostgreSQL 17, golang-migrate 4.19",
+          rationale: "Supports row-level locks, window functions for running ledger balances, and versioned SQL migrations.",
+        },
+        {
+          category: "Frontend",
+          tech: "React 19, TypeScript 5.7, Radix UI, TanStack Query 5, Recharts",
+          rationale: "Typed SPA parsing the {data, meta} envelope and stable error codes across all modules.",
+        },
+        {
+          category: "Auth & Hardening",
+          tech: "JWT HS256, bcrypt cost 12, refresh families, rate limiting",
+          rationale: "Protects public auth routes and supports refresh-token reuse detection.",
+        },
+      ],
+    },
+    keyDecisions: [
+      {
+        title: "Append-Only Ledger Over Mutable Stock Edits",
+        problem: "Overwriting quantity fields directly hides who changed stock and breaks reconciliation.",
+        decision: "Recorded stock movements in inventory_ledger and computed running balances via SQL window functions on read.",
+        impact: "Every receive, issue, and paired transfer leaves an immutable record.",
+      },
+      {
+        title: "Backend-First Approval Workflows & Honest Gaps",
+        problem: "Docs and UI lag behind backend modules built across phases.",
+        decision: "Kept adjustment (/adjustments) and cycle-count (/cycle-counts) routes gated by role and permission while noting dedicated UI pages are not yet added.",
+        impact: "Prevents unreviewed direct stock edits; note that /activity in web/src/App.tsx currently gates to ADMIN only even though WAREHOUSE_MANAGER holds audit.read in permission.go.",
+      },
+    ],
+    features: [
+      {
+        name: "Stock Receive, Issue & Transfer",
+        description: "Multi-warehouse movements checked against available stock (on-hand minus active reserved).",
+        technicalImplementation: "Transactional GORM operations with SELECT ... FOR UPDATE locking and paired transfer_id entries.",
+      },
+      {
+        name: "4-Role RBAC & Activity Audit",
+        description: "Database-backed roles and permissions recorded alongside mutation activity logs.",
+        technicalImplementation: "internal/auth/permission.go defines ADMIN, WAREHOUSE_MANAGER, STAFF, and VIEWER (README still mentions only ADMIN and STAFF).",
+      },
+      {
+        name: "Adjustments & Cycle Counts API",
+        description: "Pending adjustment submissions with manager approval and warehouse-scoped cycle-count plans.",
+        technicalImplementation: "Implemented in internal/adjustment and internal/cyclecount with migrations 000011–000013; frontend screens are pending.",
+      },
+      {
+        name: "Reports & CSV Export",
+        description: "Catalog value summaries and downloadable CSV exports.",
+        technicalImplementation: "Server-side aggregation endpoints under internal/report wired to web/src/pages/reports.tsx.",
+      },
+    ],
+    dataIntegrity: {
+      summary:
+        "PostgreSQL enforces foreign keys, check constraints, unique SKU-per-warehouse keys, and idempotency records so concurrent requests cannot overdraw or duplicate movements.",
+      rules: [
+        "Available stock is computed as on-hand minus active (unexpired) reservations inside the locking transaction.",
+        "Replaying the same Idempotency-Key returns the stored response; reusing a key with a different body returns HTTP 409.",
+        "Adjustment approval and rejection require ADMIN or WAREHOUSE_MANAGER roles.",
+        "Roadmap phases for batch tracking, expiry/FEFO, WAC/FIFO costing, valuation, and reorder recommendations are not yet implemented.",
+      ],
+      schemaHighlights: [
+        {
+          table: "inventory_ledger",
+          role: "Immutable log of stock movements and paired warehouse transfers",
+          constraints: "Append-only rows, transfer_id pairing, window-function running balance on read",
+        },
+        {
+          table: "roles / role_permissions",
+          role: "Database-backed RBAC assignments across 4 built-in roles",
+          constraints: "Composite PK on role_permissions, chk_roles_name check constraint",
+        },
+        {
+          table: "idempotency_keys",
+          role: "Deduplicates retried mutation requests over a 24h TTL",
+          constraints: "Hashed request keys and stored response payloads",
+        },
+      ],
+    },
+    visuals: [
+      {
+        title: "Products Catalog",
+        caption: "Searchable SKU catalog with category filters, pricing, and pagination.",
+        image: `${import.meta.env.BASE_URL}projects/inventra/products-list.png`,
+        alt: "Inventra products catalog screenshot",
+      },
+      {
+        title: "Stock Summary & Reports",
+        caption: "Category-level quantity and value totals with CSV export actions.",
+        image: `${import.meta.env.BASE_URL}projects/inventra/reports.png`,
+        alt: "Inventra reports screenshot",
+      },
+    ],
+    verification: {
+      summary:
+        "Audited against repository source code, migrations, and docs/ROADMAP.md. Note: repo dashboard screenshots were omitted here because their Recharts areas rendered blank during capture, and web/package.json currently lists agentation under dependencies rather than devDependencies. The live Vercel demo returned HTTP 500 at review time, so no live demo link is attached.",
+      checks: [
+        "Concurrency scenario tests (100 stock, concurrent 70 + 50 issue) documented as passing against real PostgreSQL in docs/ROADMAP.md.",
+        "Verified 4-role RBAC definitions in internal/auth/permission.go and approval routing in internal/adjustment/router.go.",
+        "Verified transactions, products, and reports screenshots visually before inclusion.",
+      ],
+    },
+  },
+  {
+    id: "stellam",
+    badge: "DESKTOP UTILITY · 2026",
+    figNumber: "FIG 07",
+    figCaption: "STARRED REPO LIBRARY & CATEGORY FILTER GRID",
+    title: "Stellam: GitHub Starred Repo Organizer",
+    subtitle:
+      "Local-first Tauri 2 and Svelte 5 desktop app that syncs, caches, and auto-classifies GitHub stars",
+    description:
+      "Local-first desktop app built with Tauri 2, Svelte 5, and TypeScript that caches your GitHub starred repositories on one paginated page. Auto-classifies stars into mcp, skill, design, app, or other from topics, descriptions, and README snippets, with locked manual overrides, custom categories, incremental sync, and HTTP scoped strictly to api.github.com.",
+    year: "2026",
+    type: "Desktop Utility",
+    status: "LOCAL DESKTOP TOOL",
+    client: "Personal Project",
+    role: "Creator & Full-Stack Engineer",
+    tech: [
+      "Tauri 2",
+      "Rust",
+      "SvelteKit 2",
+      "Svelte 5",
+      "TypeScript 6",
+      "Tailwind CSS 4",
+      "Vitest 5",
+    ],
+    thumbnail: `${import.meta.env.BASE_URL}stellam-dashboard.png`,
+    thumbnailWebp: `${import.meta.env.BASE_URL}stellam-dashboard.webp`,
+    imgFit: "contain",
+    imgWidth: 1104,
+    imgHeight: 836,
+    githubUrl: "https://github.com/yesterdaygrace/stellam",
+    stats: [
+      {
+        label: "Network Scope",
+        value: "api.github.com",
+        detail: "Enforced by Tauri capability permissions in src-tauri/capabilities/default.json",
+      },
+      {
+        label: "Built-in Categories",
+        value: "5 + Custom",
+        detail: "Auto-detects mcp, skill, design, app, or other; users can add custom tabs",
+      },
+      {
+        label: "Sync Strategy",
+        value: "Incremental + 7d Full",
+        detail: "Stops paging at the first known star; weekly full resync clears unstarred repos",
+      },
+      {
+        label: "README Fetch Pool",
+        value: "5 Concurrent",
+        detail: "Reads only the first 2,000 characters for new repos still marked other",
+      },
+    ],
+    executiveSummary: {
+      problem:
+        "GitHub's default starred list lacks fast local caching, custom grouping, and automatic sorting once you accumulate hundreds of tools, MCP servers, UI kits, and apps.",
+      solution:
+        "Built a single-user Tauri 2 + SvelteKit SPA that fetches stars from GitHub on the Rust HTTP side (avoiding browser CORS limits), classifies each repo with deterministic keyword rules, and caches results locally via tauri-plugin-store.",
+      outcome:
+        "Provides offline/rate-limit resilience, paginated filtering (9 cards per page), and user-locked manual overrides so resyncs never erase hand-picked categories.",
+    },
+    architecture: {
+      topology:
+        "Svelte 5 static SPA (SvelteKit 2 adapter-static, shadcn-svelte / bits-ui) → Tauri 2 invoke bridge → plugin-http (api.github.com only), plugin-store (stellam.json), plugin-opener.",
+      stackDetails: [
+        {
+          category: "Desktop Shell",
+          tech: "Tauri 2 (Rust, edition 2024)",
+          rationale: "Native window with scoped capability permissions and direct Rust HTTP requests.",
+        },
+        {
+          category: "Frontend",
+          tech: "SvelteKit 2, Svelte 5 runes, TypeScript 6, Tailwind CSS 4",
+          rationale: "Minimal reactive state for filtering, sorting, pagination, and custom categories.",
+        },
+        {
+          category: "Persistence",
+          tech: "@tauri-apps/plugin-store (stellam.json)",
+          rationale: "Stores cached repos, sync timestamps, custom category names, and the user token locally.",
+        },
+        {
+          category: "Testing",
+          tech: "Vitest 5",
+          rationale: "Unit tests cover classification rules and sync merge behavior.",
+        },
+      ],
+    },
+    keyDecisions: [
+      {
+        title: "Locked Manual Overrides on Sync",
+        problem: "Automatic classification shouldn't revert categories a user already corrected.",
+        decision: "Added categoryLocked on each Repo record; mergeStars preserves locked choices and retains prior non-other categories when topics/description alone match nothing.",
+        impact: "Incremental and full syncs stay safe without clobbering user curation.",
+      },
+      {
+        title: "Lazy README Inspection",
+        problem: "Fetching a README for every starred repo would burn GitHub API quota.",
+        decision: "Fetch READMEs only for newly starred repos still classified as other, capped at 2,000 characters and concurrency 5.",
+        impact: "Improves classification accuracy while keeping rate-limit usage low.",
+      },
+    ],
+    features: [
+      {
+        name: "Deterministic Classifier",
+        description: "First-match priority rules across topics, descriptions, and README snippets.",
+        technicalImplementation: "src/lib/classify.ts checks mcp → skill → design → app, falling back to other.",
+      },
+      {
+        name: "Incremental & Weekly Full Sync",
+        description: "Fast single-page refresh for new stars plus full reconciliation to remove unstarred repos.",
+        technicalImplementation: "src/lib/sync.ts merges fresh items ahead of cached repos and gracefully ignores README fetch errors.",
+      },
+      {
+        name: "Offline Cache & Error Recovery",
+        description: "Keeps showing saved stars during rate limits or network failures; re-opens token form on HTTP 401.",
+        technicalImplementation: "src/lib/github.ts categorizes errors into auth, rate_limit, network, and http.",
+      },
+    ],
+    dataIntegrity: {
+      summary:
+        "All state persists in a single local JSON store file managed by Tauri without any backend server or cloud sync.",
+      rules: [
+        "Outbound HTTP is restricted strictly to https://api.github.com/* via Tauri capabilities.",
+        "Each repo holds exactly one category; built-in categories cannot be deleted or renamed.",
+        "Limitation: the GitHub PAT (Starring: Read-only) is stored as plaintext in stellam.json rather than an OS keychain.",
+        "Desktop-only: opening the Vite dev server in a standard browser fails without the Tauri invoke runtime.",
+      ],
+      schemaHighlights: [
+        {
+          table: "stellam.json → token",
+          role: "GitHub personal access token for /user/starred requests",
+          constraints: "Plaintext local storage; flagged in storage.ts for future keychain upgrade",
+        },
+        {
+          table: "stellam.json → repos",
+          role: "Cached starred repo metadata and category assignment",
+          constraints: "Includes optional categoryLocked flag preserved across syncs",
+        },
+        {
+          table: "stellam.json → categories",
+          role: "User-defined category names in creation order",
+          constraints: "Built-in categories remain implicit and immutable",
+        },
+      ],
+    },
+    visuals: [],
+    verification: {
+      summary:
+        "Audited source code (classify.ts, github.ts, sync.ts, storage.ts, capabilities/default.json) and captured the running Tauri desktop window with 170 synced starred repos across built-in and custom categories.",
+      checks: [
+        "Unit test files present for classify.test.ts and sync.test.ts.",
+        "Verified capability sandbox allows HTTP exclusively to https://api.github.com/*.",
+        "Visually verified desktop window capture showing category chips, card dropdowns, and pagination.",
+      ],
+    },
+  },
+  {
+    id: "herdr-quick-commands",
+    badge: "DEVELOPER TOOLING · 2026",
+    figNumber: "FIG 08",
+    figCaption: "SEARCHABLE QUICK COMMANDS POPUP",
+    title: "herdr-quick-commands: One-Click Command Launcher",
+    subtitle:
+      "Keyboard-driven herdr-app mod for saving shell commands and agent prompts launched in new tabs",
+    description:
+      "Keyboard-driven mod for herdr-app that saves shell commands and agent prompts for one-click launch in a new tab. Includes live search, global or per-project scoping, duplicate/edit/delete controls, installed agent discovery, and an optional tab-bar button showing the last-run command.",
+    year: "2026",
+    type: "Developer Tooling / Mod",
+    status: "PERSONAL TOOLING",
+    client: "Personal Project",
+    role: "Author",
+    tech: ["JavaScript", "GPUI-Kit", "herdr-app API", "Shell"],
+    thumbnail: `${import.meta.env.BASE_URL}herdr-quick-commands-dashboard.png`,
+    thumbnailWebp: `${import.meta.env.BASE_URL}herdr-quick-commands-dashboard.webp`,
+    imgWidth: 467,
+    imgHeight: 389,
+    imgFit: "contain",
+    githubUrl: "https://github.com/yesterdaygrace/herdr-quick-commands",
+    stats: [
+      {
+        label: "Mods Included",
+        value: "2 + Snippet",
+        detail: "quick-commands popup, quick-command-edit dialog, and optional tab-bar-button.js",
+      },
+      {
+        label: "Command Scoping",
+        value: "Global / Project",
+        detail: "Project-scoped commands appear only when the active space name matches",
+      },
+      {
+        label: "Actions",
+        value: "Terminal / Agent",
+        detail: "Runs shell commands keeping the shell open, or launches an installed agent with the prompt",
+      },
+      {
+        label: "State Storage",
+        value: "shared.json",
+        detail: "Persists quick-commands and quick-commands.last inside herdr shared state",
+      },
+    ],
+    executiveSummary: {
+      problem:
+        "Starting project dev servers, running typechecks, or kicking off recurring agent prompts often means retyping the same cd paths and flags every session.",
+      solution:
+        "Built a pair of lightweight GPUI-kit mods for herdr-app that store saved commands in herdr's shared state and open them in a new tab from a searchable popup (alt-q) or an optional tab-bar button.",
+      outcome:
+        "Cuts repetitive startup commands down to a hotkey + Enter or a single click on the last-run tab-bar button.",
+    },
+    architecture: {
+      topology:
+        "herdr-app runtime → mods/quick-commands (popup + runCommand) & mods/quick-command-edit (dialog) → herdr shared state (quick-commands, quick-commands.last); optional tab-bar-button.js snippet.",
+      stackDetails: [
+        {
+          category: "UI Layer",
+          tech: "JavaScript, gpui-kit, gpui-base",
+          rationale: "Native views using herdr's theme tokens, InputState, TextareaState, and keyboard handlers.",
+        },
+        {
+          category: "Integration",
+          tech: "herdr mod API (run, spaces, knownAgents, shared)",
+          rationale: "Creates tabs or spaces directly and discovers installed agents at edit time.",
+        },
+        {
+          category: "Installer",
+          tech: "POSIX shell (install.sh)",
+          rationale: "Copies mods into ~/.config/herdr-app/mods without overwriting existing installs.",
+        },
+      ],
+    },
+    keyDecisions: [
+      {
+        title: "Keep Shell Open After Execution",
+        problem: "Commands that exit or finish (like git status) immediately close a raw tab.",
+        decision: "Wrap shell commands in sh -c with a trailing exec \"${SHELL:-sh}\" so the interactive shell stays open.",
+        impact: "Output remains readable and users can keep working in the spawned tab.",
+      },
+      {
+        title: "Non-Overwriting Installer",
+        problem: "Re-running install.sh shouldn't clobber local tweaks inside a user's mods folder.",
+        decision: "Skip mod directories that already exist; updates require removing the old folders first.",
+        impact: "Safe repeat runs while preserving saved commands in shared.json.",
+      },
+    ],
+    features: [
+      {
+        name: "Searchable Popup",
+        description: "Type to filter by label or command, navigate with arrow keys, press Enter to launch, Esc to close.",
+        technicalImplementation: "mods/quick-commands/main.js filters by active space name when project scope is set.",
+      },
+      {
+        name: "Add / Edit Dialog",
+        description: "Label, multiline command/prompt textarea, Terminal vs Agent toggle, and Advanced scope picker.",
+        technicalImplementation: "mods/quick-command-edit/main.js discovers installed agents via knownAgents() and supports Ctrl+Enter save.",
+      },
+      {
+        name: "Optional Tab-Bar Button",
+        description: "One-click ▶ button runs the last-used command; ▾ opens the popup list.",
+        technicalImplementation: "Provided as tab-bar-button.js to paste into a cloned tab-bar mod (shipped layouts are read-only).",
+      },
+    ],
+    dataIntegrity: {
+      summary:
+        "Commands live inside herdr-app's shared state rather than inside the repository, keeping user paths and prompts private.",
+      rules: [
+        "Both Label and Command are required before saving.",
+        "Caveat: if action is set to agent and the selected agent is missing or uninstalled, runCommand() silently falls back to executing c.cmd with sh -c instead of surfacing an error.",
+        "Caveat: tab-bar-button.js duplicates runCommand as runQuick.",
+        "Delete removes entries immediately without a confirmation dialog.",
+      ],
+      schemaHighlights: [
+        {
+          table: "shared.json → quick-commands",
+          role: "Array of saved command records",
+          constraints: "{ id, name, cmd, action, agent, project }",
+        },
+        {
+          table: "shared.json → quick-commands.last",
+          role: "ID of the most recently launched command",
+          constraints: "Used by the optional tab-bar ▶ button",
+        },
+      ],
+    },
+    visuals: [
+      {
+        title: "New Quick Command Dialog",
+        caption: "Add/edit modal with Terminal vs Agent toggle, multiline command box, and Advanced project scoping.",
+        image: `${import.meta.env.BASE_URL}projects/herdr-quick-commands/new-command.png`,
+        alt: "herdr-quick-commands new command dialog screenshot",
+      },
+    ],
+    verification: {
+      summary:
+        "Audited mods/quick-commands/main.js, mods/quick-command-edit/main.js, tab-bar-button.js, and install.sh, and visually inspected both repository screenshots.",
+      checks: [
+        "Verified popup filtering, row duplicate/edit/delete handlers, and Ctrl+Enter save shortcut in source.",
+        "Identified silent sh -c fallback when a saved agent is not installed.",
+        "Verified both dark-mode screenshots render crisply with no clipped text.",
       ],
     },
   },

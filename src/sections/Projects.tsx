@@ -9,12 +9,13 @@ interface FeaturedProject {
   tech: string[];
   year: string;
   type: string;
-  thumbnail: string;
+  thumbnail?: string;
   thumbnailWebp?: string;
+  imgFit?: "cover" | "contain";
   demoUrl?: string;
   githubUrl?: string;
-  imgWidth: number;
-  imgHeight: number;
+  imgWidth?: number;
+  imgHeight?: number;
 }
 
 const FEATURED_PROJECTS: FeaturedProject[] = [
@@ -32,6 +33,21 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     githubUrl: "https://github.com/yesterdaygrace/DAPENSE",
     imgWidth: 1800,
     imgHeight: 1125,
+  },
+  {
+    id: "inventra",
+    badge: "FULL-STACK SYSTEM · 2026",
+    title: "Inventra: Multi-Warehouse Inventory Management",
+    description:
+      "Multi-warehouse inventory platform built with Go 1.24 (Gin, GORM), PostgreSQL 17, and React 19. Features row-locked stock receive/issue/transfer operations, an append-only ledger with window-function running balances, idempotency keys, reservations with lazy expiry, 4-role RBAC, and CSV reports. Adjustments and cycle-count approval workflows exist on the API; dedicated UI screens are planned.",
+    tech: ["Go", "Gin", "GORM", "PostgreSQL 17", "React 19", "TypeScript", "TanStack Query", "Docker"],
+    year: "2026",
+    type: "Full-Stack Inventory Platform",
+    thumbnail: `${import.meta.env.BASE_URL}inventra-dashboard.png`,
+    thumbnailWebp: `${import.meta.env.BASE_URL}inventra-dashboard.webp`,
+    githubUrl: "https://github.com/yesterdaygrace/Inventra",
+    imgWidth: 1905,
+    imgHeight: 1120,
   },
   {
     id: "sijisiyu",
@@ -94,6 +110,38 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     imgWidth: 1440,
     imgHeight: 900,
   },
+  {
+    id: "stellam",
+    badge: "DESKTOP UTILITY · 2026",
+    title: "Stellam: GitHub Starred Repo Organizer",
+    description:
+      "Local-first desktop app built with Tauri 2, Svelte 5, and TypeScript that caches your GitHub starred repositories on one paginated page. Auto-classifies stars into mcp, skill, design, app, or other from topics, descriptions, and README snippets, with locked manual overrides, custom categories, incremental sync, and HTTP scoped strictly to api.github.com.",
+    tech: ["Tauri 2", "Rust", "SvelteKit 2", "Svelte 5", "TypeScript", "Tailwind CSS", "Vitest"],
+    year: "2026",
+    type: "Desktop Utility",
+    thumbnail: `${import.meta.env.BASE_URL}stellam-dashboard.png`,
+    thumbnailWebp: `${import.meta.env.BASE_URL}stellam-dashboard.webp`,
+    imgFit: "contain",
+    imgWidth: 1104,
+    imgHeight: 836,
+    githubUrl: "https://github.com/yesterdaygrace/stellam",
+  },
+  {
+    id: "herdr-quick-commands",
+    badge: "DEVELOPER TOOLING · 2026",
+    title: "herdr-quick-commands: One-Click Command Launcher",
+    description:
+      "Keyboard-driven mod for herdr-app that saves shell commands and agent prompts for one-click launch in a new tab. Includes live search, global or per-project scoping, duplicate/edit/delete controls, installed agent discovery, and an optional tab-bar button showing the last-run command.",
+    tech: ["JavaScript", "GPUI-Kit", "herdr-app API", "Shell"],
+    year: "2026",
+    type: "Developer Tooling / Mod",
+    thumbnail: `${import.meta.env.BASE_URL}herdr-quick-commands-dashboard.png`,
+    thumbnailWebp: `${import.meta.env.BASE_URL}herdr-quick-commands-dashboard.webp`,
+    imgFit: "contain",
+    githubUrl: "https://github.com/yesterdaygrace/herdr-quick-commands",
+    imgWidth: 467,
+    imgHeight: 389,
+  },
 ];
 
 interface ProjectsProps {
@@ -107,6 +155,22 @@ function Thumb({
   project: FeaturedProject;
   className: string;
 }) {
+  if (!project.thumbnail) {
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-[var(--c-bg-deep)] text-[var(--c-fg-3)]">
+        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--c-accent)]">
+          Desktop App
+        </span>
+        <span className="mt-1 font-sans text-[11px] leading-snug">
+          Screenshot pending
+        </span>
+      </div>
+    );
+  }
+  const fitClass =
+    project.imgFit === "contain"
+      ? className.replace("object-cover", "object-contain p-1.5 bg-[#12171A]")
+      : className;
   return (
     <picture>
       {project.thumbnailWebp && (
@@ -114,12 +178,12 @@ function Thumb({
       )}
       <img
         src={project.thumbnail}
-        alt={`${project.title} dashboard`}
+        alt={`${project.title} preview`}
         width={project.imgWidth}
         height={project.imgHeight}
         loading="lazy"
         decoding="async"
-        className={className}
+        className={fitClass}
       />
     </picture>
   );

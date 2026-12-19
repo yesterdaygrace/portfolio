@@ -183,25 +183,40 @@ export default function ProjectDetailPage({
           </h2>
           <figure className="border border-[var(--c-border)] bg-[var(--c-bg-deep)] p-2 sm:p-3">
             <div className="overflow-hidden bg-[var(--c-bg-mid)]">
-              <picture>
-                {project.thumbnailWebp && (
-                  <source srcSet={project.thumbnailWebp} type="image/webp" />
-                )}
-                <img
-                  src={project.thumbnail}
-                  alt={`${project.title} interface console`}
-                  width={project.imgWidth}
-                  height={project.imgHeight}
-                  className="w-full h-auto object-cover contrast-[1.02]"
-                />
-              </picture>
+              {project.thumbnail ? (
+                <picture>
+                  {project.thumbnailWebp && (
+                    <source srcSet={project.thumbnailWebp} type="image/webp" />
+                  )}
+                  <img
+                    src={project.thumbnail}
+                    alt={`${project.title} interface console`}
+                    width={project.imgWidth}
+                    height={project.imgHeight}
+                    className={
+                      project.imgFit === "contain"
+                        ? "w-full h-auto max-h-[560px] object-contain mx-auto p-6 bg-[#12171A]"
+                        : "w-full h-auto object-cover contrast-[1.02]"
+                    }
+                  />
+                </picture>
+              ) : (
+                <div className="min-h-[260px] flex flex-col items-center justify-center p-8 text-center bg-[var(--c-bg-deep)] border border-dashed border-[var(--c-border)]">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[var(--c-accent)]">
+                    Screenshot Pending
+                  </span>
+                  <p className="mt-2 font-sans text-sm text-[var(--c-fg-2)] max-w-md">
+                    Desktop application ({project.tech.slice(0, 2).join(", ")}). A real window capture is pending via <code className="font-mono text-xs">pnpm tauri dev</code>.
+                  </p>
+                </div>
+              )}
             </div>
             <figcaption className="mt-3 px-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-xs text-[var(--c-accent)]">
               <span>
                 {project.figNumber} : {project.figCaption}
               </span>
               <span className="text-[var(--c-fg-3)]">
-                VERIFIED OPERATIONAL INTERFACE
+                {project.thumbnail ? "VERIFIED OPERATIONAL INTERFACE" : "CAPTURE PENDING"}
               </span>
             </figcaption>
           </figure>
