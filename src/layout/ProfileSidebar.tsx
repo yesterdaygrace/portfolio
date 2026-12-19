@@ -28,9 +28,9 @@ export default function ProfileSidebar({ home }: { home: boolean }) {
   return (
     <aside
       aria-label="Profile and social links"
-      className={`animate-in fade-in slide-in-from-right-8 duration-700 motion-reduce:animate-none w-full max-w-[280px] mx-auto pt-10 lg:pt-0 ${offset} lg:self-start ${home ? "lg:mb-12" : "lg:mb-[92px]"} lg:sticky lg:top-20 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:overflow-x-hidden`}
+      className={`hidden lg:block animate-in fade-in slide-in-from-right-8 duration-700 motion-reduce:animate-none w-full max-w-[280px] mx-auto ${offset} lg:self-start ${home ? "lg:mb-12" : "lg:mb-[92px]"} lg:sticky lg:top-20 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:overflow-x-hidden`}
     >
-      <Portrait className={home ? "hidden lg:block lg:mt-6" : "lg:mt-6"} />
+      <Portrait className="lg:mt-6" />
 
       <p className="mt-6 mb-2 font-sans text-sm font-semibold">Reach me</p>
       <ul className="font-sans text-sm divide-y divide-[var(--c-border)] border-b border-[var(--c-border)]">
