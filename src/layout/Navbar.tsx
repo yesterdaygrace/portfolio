@@ -232,24 +232,21 @@ export default function Navbar({ activeId }: { activeId: "home" | "projects" }) 
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation menu"
-            className="fixed md:hidden z-50 border-b shadow-2xl animate-drawer-in"
+            className="fixed top-14 right-0 bottom-0 w-[min(18rem,80vw)] md:hidden z-50 border-l shadow-2xl overflow-y-auto animate-drawer-in"
             style={{
-              top: "3.5rem",
-              left: 0,
-              right: 0,
               backgroundColor: "var(--c-bg-deep)",
               borderColor: "var(--c-border)",
             }}
           >
-            <div className="p-6 font-sans text-sm font-medium">
+            <nav aria-label="Mobile navigation" className="p-6 font-sans text-sm font-medium">
               <div className="flex flex-col gap-2">
                 {NAV_LINKS.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
                     onClick={handleNavClick}
-                  aria-current={activeId === link.id ? "page" : undefined}
-                    className="py-2.5 px-3 border-b border-[var(--c-border)] flex items-center justify-between"
+                    aria-current={activeId === link.id ? "page" : undefined}
+                    className="min-h-11 py-2.5 px-3 border-b border-[var(--c-border)] flex items-center justify-between"
                     style={{
                       color:
                         activeId === link.id
@@ -261,7 +258,7 @@ export default function Navbar({ activeId }: { activeId: "home" | "projects" }) 
                   </a>
                 ))}
               </div>
-            </div>
+            </nav>
           </div>
         </>
       )}
