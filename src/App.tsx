@@ -94,29 +94,31 @@ function App() {
       <Navbar activeId={route.view === "home" ? "home" : "projects"} />
 
       <div id="content" className="mx-auto w-full max-w-[1200px] px-4 lg:px-6 pb-11">
-      <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-x-12">
-        <main className="@container w-full min-w-0 relative">
-          {route.view === "projects" ? (
+        {route.view === "projects" ? (
+          <main className="@container w-full min-w-0 relative">
             <Projects onSelectProject={handleSelectProject} />
-          ) : (
-            sections.filter(({ id }) => id !== "contact").map(({ id, Component }) => (
-              <SectionTransition key={id} id={id}>
-                <Component />
-              </SectionTransition>
-            ))
-          )}
-        </main>
-        <ProfileSidebar key={route.view} home={route.view === "home"} />
-        </div>
-        {/* Contact is outside the sidebar's grid, so the sticky profile stops at the end of Tech Stack and scrolls up with it. */}
-        {route.view === "home" && (
-          <div className="@container min-w-0">
-            {sections.filter(({ id }) => id === "contact").map(({ id, Component }) => (
-              <SectionTransition key={id} id={id}>
-                <Component />
-              </SectionTransition>
-            ))}
-          </div>
+          </main>
+        ) : (
+          <>
+            <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-x-12">
+              <main className="@container w-full min-w-0 relative">
+                {sections.filter(({ id }) => id !== "contact").map(({ id, Component }) => (
+                  <SectionTransition key={id} id={id}>
+                    <Component />
+                  </SectionTransition>
+                ))}
+              </main>
+              <ProfileSidebar home />
+            </div>
+            {/* Contact is outside the sidebar's grid, so the sticky profile stops at the end of Tech Stack and scrolls up with it. */}
+            <div className="@container min-w-0">
+              {sections.filter(({ id }) => id === "contact").map(({ id, Component }) => (
+                <SectionTransition key={id} id={id}>
+                  <Component />
+                </SectionTransition>
+              ))}
+            </div>
+          </>
         )}
       </div>
 

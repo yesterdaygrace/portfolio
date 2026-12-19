@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { Portrait } from "@/layout/ProfileSidebar";
 import { AccentRule } from "@/components/vellum/VellumComponents";
+import { Keyword } from "@/components/Keyword";
 import { gsap } from "@/lib/motion";
 import { revealTitle } from "@/lib/useSectionReveal";
 
@@ -81,12 +82,11 @@ export default function Hero() {
           </h1>
 
           {/* No fade-in: this paragraph is the LCP element, and hiding it delays LCP by seconds. */}
-          <p
-            className="hero-description"
-          >
-            I design and build <em>business systems</em> that stay correct and
-            secure as they grow. I replaced a decade-old DOS ledger for a
-            pension fund with a web system now in production.
+          <p className="hero-description">
+            I’m a software developer focused on{" "}
+            <Keyword>reliable business systems</Keyword>—from replacing{" "}
+            <Keyword>legacy accounting software</Keyword> to maintaining the
+            applications teams depend on every day.
           </p>
 
           <div data-hero-rule>

@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { useSectionReveal } from "@/lib/useSectionReveal";
 import { profile, socialLinks } from "@/data/profile";
 import { AccentRule } from "@/components/vellum/VellumComponents";
+import { Keyword } from "@/components/Keyword";
 
 export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -21,8 +22,9 @@ export default function Contact() {
           </h2>
 
           <p className="section-description">
-            I am currently {profile.availability.toLowerCase()}. Open to
-            full-stack and backend engineering roles.
+            Currently{" "}
+            <Keyword>{profile.availability.toLowerCase()}</Keyword>—focused on{" "}
+            <Keyword>full-stack and backend</Keyword> engineering roles.
           </p>
 
           <AccentRule />

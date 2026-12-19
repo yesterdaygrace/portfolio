@@ -616,8 +616,8 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
     tech: ["Vue 3.5", "TypeScript 6", "Vite 8", "Pinia 3", "Hono 4.7", "Supabase", "Tailwind CSS 4.3", "Chart.js 4.5"],
     thumbnail: `${import.meta.env.BASE_URL}devscout-dashboard.png`,
     thumbnailWebp: `${import.meta.env.BASE_URL}devscout-dashboard.webp`,
-    imgWidth: 1916,
-    imgHeight: 1077,
+    imgWidth: 1909,
+    imgHeight: 1080,
     demoUrl: "https://dev-scout-lac.vercel.app",
     githubUrl: "https://github.com/yesterdaygrace/DevScout",
     stats: [

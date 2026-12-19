@@ -1,5 +1,6 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useSectionReveal } from "@/lib/useSectionReveal";
+import CardSwap, { Card, type CardSwapHandle } from "@/components/CardSwap";
 
 interface FeaturedProject {
   id: string;
@@ -92,8 +93,8 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     thumbnailWebp: `${import.meta.env.BASE_URL}devscout-dashboard.webp`,
     demoUrl: "https://dev-scout-lac.vercel.app",
     githubUrl: "https://github.com/yesterdaygrace/DevScout",
-    imgWidth: 1916,
-    imgHeight: 1077,
+    imgWidth: 1909,
+    imgHeight: 1080,
   },
   {
     id: "nodex",
@@ -191,7 +192,13 @@ function Thumb({
 
 export default function Projects({ onSelectProject }: ProjectsProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  useSectionReveal(sectionRef);
+  const swapRef = useRef<CardSwapHandle>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  useSectionReveal(sectionRef, {
+    itemsSelector: ".section-header .section-label, .section-header .section-description",
+  });
+
+  const activeProject = FEATURED_PROJECTS[activeIndex] ?? FEATURED_PROJECTS[0];
 
   const handleProjectClick = (projectId: string, e: React.MouseEvent) => {
     // If command/ctrl click, let browser handle new tab
@@ -205,91 +212,148 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
   };
 
   return (
-    <section id="projects" ref={sectionRef} className="vellum-section">
-      <header className="section-header">
+    <section
+      id="projects"
+      ref={sectionRef}
+      className="vellum-section overflow-x-clip min-h-[calc(100dvh-2.75rem)] flex flex-col justify-center pt-16! pb-6!"
+    >
+      <header className="section-header mb-8!">
         <span className="section-label">FLAGSHIP SOFTWARE · 2026</span>
         <h1 className="section-title">
           Selected <em>work</em>.
         </h1>
         <p className="section-description">
           Production systems, database designs, and the applications built on
-          them. Open any project for its architecture and documentation.
+          them. Drag, click, or cycle the stack to inspect each project.
         </p>
       </header>
 
-      {/* ── Unified 2-column project grid ───────────────────────────────── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {FEATURED_PROJECTS.map((project) => (
-          <article
-            key={project.id}
-            className="flex flex-col border border-[var(--c-border)] bg-[var(--c-bg-deep)] transition-colors hover:border-[var(--c-accent)]"
-          >
-            <a
-              href={`#/projects/${project.id}`}
-              onClick={(e) => handleProjectClick(project.id, e)}
-              aria-label={`View architecture and documentation for ${project.title}`}
-              className="block aspect-[16/10] overflow-hidden border-b border-[var(--c-border)] bg-[var(--c-bg-mid)] group"
-            >
-              <Thumb
-                project={project}
-                className="w-full h-full object-cover contrast-[1.03] group-hover:scale-[1.03] transition-transform duration-300"
-              />
-            </a>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_520px] gap-10 lg:gap-12 items-center">
+        {/* Left: Active project details synced with the front card */}
+        <article className="flex flex-col min-w-0 order-2 lg:order-1">
+          <div className="flex items-center justify-between gap-3 mb-2">
+            <span className="project-meta text-[var(--c-emphasis)] font-semibold">
+              {activeProject.badge}
+            </span>
+            <span className="font-mono text-xs text-[var(--c-fg-3)]">
+              {String(activeIndex + 1).padStart(2, "0")} /{" "}
+              {String(FEATURED_PROJECTS.length).padStart(2, "0")}
+            </span>
+          </div>
 
-            <div className="flex flex-col flex-1 p-5 sm:p-6 min-w-0">
-              <span className="project-meta text-[var(--c-accent)] block mb-2">
-                {project.badge}
-              </span>
-              <h2 className="font-display text-2xl leading-tight mb-2.5">
-                <a
-                  href={`#/projects/${project.id}`}
-                  onClick={(e) => handleProjectClick(project.id, e)}
-                  className="hover:text-[var(--c-emphasis)] transition-colors"
-                >
-                  {project.title}
-                </a>
-              </h2>
-              <p
-                data-blur
-                className="text-[14px] leading-relaxed text-[var(--c-fg-2)] line-clamp-3 mb-4"
+          <h2 className="font-display text-3xl sm:text-4xl leading-[1.08] mb-3">
+            <a
+              href={`#/projects/${activeProject.id}`}
+              onClick={(e) => handleProjectClick(activeProject.id, e)}
+              className="hover:text-[var(--c-emphasis)] transition-colors"
+            >
+              {activeProject.title}
+            </a>
+          </h2>
+
+          <p className="text-[15px] leading-relaxed text-[var(--c-fg-2)] mb-4">
+            {activeProject.description}
+          </p>
+
+          <p className="font-mono text-[12px] text-[var(--c-accent)] leading-relaxed mb-6">
+            {activeProject.tech.join(" · ")}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 mb-6">
+            <a
+              href={`#/projects/${activeProject.id}`}
+              onClick={(e) => handleProjectClick(activeProject.id, e)}
+              className="vellum-btn-solid cursor-pointer"
+            >
+              Case study &amp; architecture
+            </a>
+            {activeProject.demoUrl && (
+              <a
+                href={activeProject.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="vellum-btn-accent"
               >
-                {project.description}
-              </p>
-              <p className="font-mono text-[12px] text-[var(--c-accent)] leading-relaxed mb-5">
-                {project.tech.join(" · ")}
-              </p>
-              <div className="mt-auto pt-3 border-t border-[var(--c-border)] flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-semibold">
-                <a
-                  href={`#/projects/${project.id}`}
-                  onClick={(e) => handleProjectClick(project.id, e)}
-                  className="inline-flex items-center min-h-11 text-[var(--c-fg)] hover:text-[var(--c-emphasis)] transition-colors"
-                >
-                  Case study
-                </a>
-                {project.demoUrl && (
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center min-h-11 text-[var(--c-fg)] hover:text-[var(--c-emphasis)] transition-colors"
-                  >
-                    Live demo ↗
-                  </a>
-                )}
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center min-h-11 text-[var(--c-fg)] hover:text-[var(--c-emphasis)] transition-colors"
-                  >
-                    Repository ↗
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
-        ))}
+                Live demo ↗
+              </a>
+            )}
+            {activeProject.githubUrl && (
+              <a
+                href={activeProject.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="vellum-btn"
+              >
+                Repository ↗
+              </a>
+            )}
+          </div>
+
+          {/* Stack controls */}
+          <div className="pt-4 border-t border-[var(--c-border)] flex items-center gap-3 font-mono text-xs">
+            <button
+              type="button"
+              onClick={() => swapRef.current?.prev()}
+              className="min-h-11 px-4 border border-[var(--c-border)] text-[var(--c-fg-2)] hover:border-[var(--c-accent)] hover:text-[var(--c-fg)] transition-colors cursor-pointer"
+            >
+              ← Prev
+            </button>
+            <button
+              type="button"
+              onClick={() => swapRef.current?.next()}
+              className="min-h-11 px-4 border border-[var(--c-border)] text-[var(--c-fg-2)] hover:border-[var(--c-accent)] hover:text-[var(--c-fg)] transition-colors cursor-pointer"
+            >
+              Next →
+            </button>
+            <span className="text-[var(--c-fg-3)] hidden sm:inline">
+              Drag front card or use arrow keys
+            </span>
+          </div>
+        </article>
+
+        {/* Right: 3D CardSwap deck */}
+        <div className="order-1 lg:order-2 flex justify-center">
+          <CardSwap
+            ref={swapRef}
+            width={420}
+            height={290}
+            cardDistance={40}
+            verticalDistance={44}
+            skewAmount={5}
+            visibleCards={4}
+            delay={4500}
+            pauseOnHover
+            onChange={setActiveIndex}
+            onCardClick={(index) => {
+              if (index === activeIndex) {
+                const p = FEATURED_PROJECTS[index];
+                if (p) {
+                  if (onSelectProject) onSelectProject(p.id);
+                  else window.location.hash = `#/projects/${p.id}`;
+                }
+              }
+            }}
+          >
+            {FEATURED_PROJECTS.map((project, index) => (
+              <Card key={project.id} className="flex flex-col">
+                <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 border-b border-[var(--c-border)] bg-[var(--c-bg-mid)]">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--c-emphasis)] truncate">
+                    {project.title.split(":")[0]}
+                  </span>
+                  <span className="font-mono text-[11px] text-[var(--c-fg-3)] shrink-0">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <div className="relative flex-1 min-h-0 bg-[var(--c-bg-mid)]">
+                  <Thumb
+                    project={project}
+                    className="w-full h-full object-cover select-none pointer-events-none"
+                  />
+                </div>
+              </Card>
+            ))}
+          </CardSwap>
+        </div>
       </div>
     </section>
   );
