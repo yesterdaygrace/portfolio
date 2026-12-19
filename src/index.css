@@ -496,6 +496,44 @@
   }
 }
 
+/* Portrait ring: three colored spots orbit the edge, with a pulsing glow behind. */
+.pulse-ring {
+  position: relative;
+  isolation: isolate;
+}
+
+.pulse-ring::before,
+.pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: 9999px;
+  background: conic-gradient(transparent, #f2244f 12%, transparent 30%, #4da6e6 45%, transparent 63%, #379590 78%, transparent 95%);
+  animation: pulse-ring-orbit 6s linear infinite;
+}
+
+.pulse-ring::after {
+  filter: blur(10px);
+  animation: pulse-ring-orbit 6s linear infinite, pulse-ring-beat 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-ring-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-ring-beat {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring::before,
+  .pulse-ring::after {
+    animation: none;
+  }
+}
+
 /* Print Styles */
 @media print {
   html, body {

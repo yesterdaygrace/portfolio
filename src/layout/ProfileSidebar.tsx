@@ -5,8 +5,8 @@ const base = import.meta.env.BASE_URL;
 
 export function Portrait({ className }: { className: string }) {
   return (
-    <div className={`w-48 h-48 mx-auto rounded-full overflow-hidden border border-[var(--c-border)] ${className}`}>
-      <picture>
+    <div className={`pulse-ring w-48 h-48 mx-auto ${className}`}>
+      <picture className="block h-full rounded-full overflow-hidden">
         <source type="image/webp" srcSet={`${base}portrait-320w.webp 320w, ${base}portrait-640w.webp 640w`} sizes="216px" />
         <img
           src={`${base}portrait-640w.jpeg`}
@@ -22,14 +22,15 @@ export function Portrait({ className }: { className: string }) {
 }
 
 export default function ProfileSidebar({ home }: { home: boolean }) {
-  // 189px = where the name starts on a short cover; the cover is centred, so add half its spare height (677px = padding + content).
-  const offset = home ? "lg:mt-[calc(189px+max(0px,(100dvh-677px)/2))]" : "lg:mt-24";
+  // 189px = where the name starts on a short cover (165px margin + the photo's 24px glow room); the cover is centred, so add half its spare height (677px = padding + content).
+  const offset = home ? "lg:mt-[calc(165px+max(0px,(100dvh-677px)/2))]" : "lg:mt-18";
+  // lg:mb-12 = the gap under the last Tech Stack line, so both bottom lines end level.
   return (
     <aside
       aria-label="Profile and social links"
-      className={`animate-in fade-in slide-in-from-right-8 duration-700 motion-reduce:animate-none w-full max-w-[280px] mx-auto pt-10 lg:pt-0 ${offset} lg:self-start lg:mb-[92px] lg:sticky lg:top-20 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto`}
+      className={`animate-in fade-in slide-in-from-right-8 duration-700 motion-reduce:animate-none w-full max-w-[280px] mx-auto pt-10 lg:pt-0 ${offset} lg:self-start ${home ? "lg:mb-12" : "lg:mb-[92px]"} lg:sticky lg:top-20 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:overflow-x-hidden`}
     >
-      <Portrait className={home ? "hidden lg:block" : ""} />
+      <Portrait className={home ? "hidden lg:block lg:mt-6" : "lg:mt-6"} />
 
       <p className="mt-6 mb-2 font-sans text-sm font-semibold">Reach me</p>
       <ul className="font-sans text-sm divide-y divide-[var(--c-border)] border-b border-[var(--c-border)]">

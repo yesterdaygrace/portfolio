@@ -19,7 +19,7 @@ export function FrostOverlay() {
     <canvas
       ref={ref}
       aria-hidden="true"
-      className="fixed inset-0 z-20 w-full h-full pointer-events-none print:hidden [mask-image:radial-gradient(ellipse_farthest-side,black_45%,transparent)]"
+      className="fixed inset-0 z-20 w-full h-full pointer-events-none print:hidden [mask-image:linear-gradient(to_right,black,transparent_max(48px,50%_-_576px),transparent_calc(100%_-_max(48px,50%_-_576px)),black)]"
     />
   );
 }
