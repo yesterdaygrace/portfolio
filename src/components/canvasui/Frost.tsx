@@ -741,6 +741,10 @@ export function createFrost(
     premultipliedAlpha: true,
   });
   if (!gl || gl.isContextLost()) return null;
+  // Without a GPU each frame blocks the main thread for ~400ms; skip the frost there.
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const renderer = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
+  if (/swiftshader|llvmpipe|software/i.test(String(renderer))) return null;
 
   const sourceCtx = source.getContext("2d") as ElementImageContext | null;
   const paintable = source as PaintableCanvas;

@@ -1,3 +1,4 @@
+import { startTransition } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import App from './App';
@@ -14,11 +15,15 @@ if (!/^#\/?projects?\/./i.test(location.hash)) {
 // The app mounts after the loading line, so the hero's entrance is not hidden behind it.
 const loader = document.getElementById('loader');
 Promise.allSettled((loader?.firstElementChild?.getAnimations() ?? []).map((a) => a.finished)).then(() => {
-  createRoot(document.getElementById('root')!).render(
-    <>
-      <App />
-      <FrostOverlay />
-    </>,
+  const root = createRoot(document.getElementById('root')!);
+  // A transition lets React yield while building the page, instead of one long blocking task.
+  startTransition(() =>
+    root.render(
+      <>
+        <App />
+        <FrostOverlay />
+      </>,
+    ),
   );
   loader
     ?.animate({ opacity: 0 }, { duration: 600, easing: 'ease-in-out', fill: 'forwards' })

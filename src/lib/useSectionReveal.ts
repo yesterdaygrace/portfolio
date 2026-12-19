@@ -11,7 +11,7 @@ export function revealTitle(title: HTMLElement) {
   const tl = gsap
     .timeline({ scrollTrigger: { trigger: title, start: "top 88%", once: true } })
     .from(title, { rotate: 3, transformOrigin: "0% 50%", duration: 0.9, ease: "power2.out", clearProps: "transform" }, 0)
-    .from(words, { opacity: 0.1, filter: "blur(4px)", duration: 0.7, stagger: 0.06, ease: "power2.out", clearProps: "opacity,filter" }, 0);
+    .from(words, { opacity: 0, filter: "blur(4px)", duration: 0.7, stagger: 0.06, ease: "power2.out", clearProps: "opacity,filter" }, 0);
   return () => {
     tl.revert();
     restore();
@@ -37,7 +37,7 @@ export function useSectionReveal(
 
     const mm = gsap.matchMedia();
 
-    mm.add(
+    const setup = () => mm.add(
       "(prefers-reduced-motion: no-preference)",
       () => {
         const cleanups: Array<() => void> = [];
@@ -85,6 +85,21 @@ export function useSectionReveal(
       },
     );
 
-    return () => mm.revert();
+    // Sections below the fold set up as they come near, so first load doesn't pay for all of them at once.
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        near.disconnect();
+        setup();
+      },
+      { rootMargin: "0px 0px 50% 0px" },
+    );
+    if (el.getBoundingClientRect().top < window.innerHeight) setup();
+    else near.observe(el);
+
+    return () => {
+      near.disconnect();
+      mm.revert();
+    };
   }, [sectionRef, options?.itemsSelector, options?.stagger]);
 }

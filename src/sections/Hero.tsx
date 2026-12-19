@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Portrait } from "@/layout/ProfileSidebar";
 import { AccentRule } from "@/components/vellum/VellumComponents";
 import { gsap } from "@/lib/motion";
@@ -14,7 +14,8 @@ export default function Hero() {
 
   const heroRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
+  // Layout effect: the hidden start state must be set before the first paint, or the hero blinks.
+  useLayoutEffect(() => {
     if (!heroRef.current) return;
 
     const mm = gsap.matchMedia();
@@ -25,7 +26,7 @@ export default function Hero() {
           defaults: { ease: "power3.out", clearProps: "all" },
         });
         tl.from(
-          "[data-hero-header], [data-hero-kicker], [data-hero-lead], [data-hero-rule], [data-hero-facts], [data-hero-actions]",
+          "[data-hero-header], [data-hero-kicker], [data-hero-rule], [data-hero-facts], [data-hero-actions]",
           {
             autoAlpha: 0,
             y: 28,
@@ -79,8 +80,8 @@ export default function Hero() {
             Kevin Van Diesel Chansa.
           </h1>
 
+          {/* No fade-in: this paragraph is the LCP element, and hiding it delays LCP by seconds. */}
           <p
-            data-hero-lead
             className="hero-description"
           >
             I design and build <em>business systems</em> that stay correct and
