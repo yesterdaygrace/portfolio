@@ -120,6 +120,16 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
     } | null>(null);
     const orderRef = useRef(order);
     orderRef.current = order;
+    // Set while the front card is animating out; other moves wait for it.
+    const exitTimerRef = useRef(0);
+
+    useEffect(
+      () => () => {
+        window.clearTimeout(exitTimerRef.current);
+        exitTimerRef.current = 0;
+      },
+      [],
+    );
 
     useEffect(() => {
       setOrder(Array.from({ length: count }, (_, i) => i));
@@ -169,11 +179,12 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
     }, [bounds.width]);
 
     const shiftNext = useCallback(() => {
-      if (count < 2) return;
+      if (count < 2 || exitTimerRef.current) return;
       const front = orderRef.current[0];
       const nextFront = orderRef.current[1];
       setExitingIndex(front);
-      window.setTimeout(() => {
+      exitTimerRef.current = window.setTimeout(() => {
+        exitTimerRef.current = 0;
         setOrder((prev) => {
           if (prev.length < 2) return prev;
           return [...prev.slice(1), prev[0]];
@@ -184,7 +195,7 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
     }, [count, onChange]);
 
     const shiftPrev = useCallback(() => {
-      if (count < 2) return;
+      if (count < 2 || exitTimerRef.current) return;
       const nextFront = orderRef.current[orderRef.current.length - 1];
       setExitingIndex(null);
       setOrder((prev) => {
@@ -197,7 +208,7 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
     const bringToFront = useCallback(
       (targetIndex: number) => {
         const pos = orderRef.current.indexOf(targetIndex);
-        if (pos <= 0) return;
+        if (pos <= 0 || exitTimerRef.current) return;
         setExitingIndex(null);
         setOrder((prev) => {
           const idx = prev.indexOf(targetIndex);
@@ -274,16 +285,18 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
       }
 
       onCardClick?.(index);
-      if (orderRef.current[0] !== index) {
-        bringToFront(index);
-      }
+    };
+
+    const cancelDrag = () => {
+      dragRef.current = null;
+      setDragOffset(null);
     };
 
     const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      if (e.key === "ArrowRight") {
         e.preventDefault();
         shiftNext();
-      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      } else if (e.key === "ArrowLeft") {
         e.preventDefault();
         shiftPrev();
       }
@@ -377,12 +390,12 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
                 onPointerDown={(e) => handlePointerDown(e, index)}
                 onPointerMove={handlePointerMove}
                 onPointerUp={(e) => finishDrag(e, index)}
-                onPointerCancel={(e) => finishDrag(e, index)}
+                onPointerCancel={cancelDrag}
                 onClick={() => {
-                  if (!draggable) {
-                    onCardClick?.(index);
-                    if (!isFront) bringToFront(index);
-                  }
+                  // With dragging on, pointerup already handles the front card.
+                  if (draggable && isFront) return;
+                  onCardClick?.(index);
+                  if (!isFront) bringToFront(index);
                 }}
                 className="absolute touch-pan-y overflow-hidden motion-reduce:transition-none"
                 style={slotStyle}

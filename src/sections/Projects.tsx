@@ -321,8 +321,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
             verticalDistance={44}
             skewAmount={5}
             visibleCards={4}
-            delay={4500}
-            pauseOnHover
+            autoplay={false}
             onChange={setActiveIndex}
             onCardClick={(index) => {
               if (index === activeIndex) {

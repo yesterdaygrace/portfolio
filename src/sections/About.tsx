@@ -50,7 +50,7 @@ export default function About() {
               At Dana Pensiun Sekolah Kristen, I replaced a legacy DOS finance
               tool with an <Keyword>audited web system</Keyword>—covering the{" "}
               <Keyword>general ledger</Keyword>, journal processing, bank
-              reconciliation, and <Keyword>role-based reporting</Keyword>.
+              reconciliation, and <Keyword>reporting with role-based access</Keyword>.
             </p>
             <p data-blur>
               I engineer for <Keyword>correctness first</Keyword>, then scale:
