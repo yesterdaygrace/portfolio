@@ -270,9 +270,9 @@ export interface FrostInstance {
 const DEFAULTS: Required<FrostOptions> = {
   frost: 0.05,
   strength: 0.7,
-  contrast: 3,
-  crispness: 1,
-  highlight: 0.3,
+  contrast: 1.8,
+  crispness: 0.8,
+  highlight: 0.1,
   highlightStrength: 0.8,
   haze: 0.5,
   tintThin: [0.82, 0.86, 1.05],
@@ -280,9 +280,9 @@ const DEFAULTS: Required<FrostOptions> = {
   tintStrength: 0.3,
   saturation: 1.2,
   brightness: 0.85,
-  refraction: 1,
+  refraction: 0.3,
   ior: 1.31,
-  detail: 2,
+  detail: 0.5,
   textureScale: 2,
   fresnel: 0.8,
   meltRadius: 0.25,
@@ -350,16 +350,18 @@ float pfbm (vec2 p, float period, int octaves) {
   }
   return v;
 }
-float pwarp (vec2 p, float period, float g) {
-  float val = 0.0;
-  for (int i = 0; i < 2; i++) {
-    val = pfbm(
-      p + g * vec2(cos(6.28318 * val), sin(6.28318 * val)), period, 4);
-  }
-  return val;
+// Cumulus-like billows: a gentle two-axis warp keeps edges ragged without the
+// rings that a strong angular warp draws.
+float pcloud (vec2 p, float period) {
+  vec2 q = vec2(
+    pfbm(p + vec2(5.2, 1.3), period, 4),
+    pfbm(p + vec2(8.7, 2.8), period, 4));
+  float v = pfbm(p + 2.0 * (q - 0.47), period, 4);
+  float wisp = pfbm(p * 4.0 + 3.0 * q, period * 4.0, 3);
+  return smoothstep(0.26, 0.72, v + 0.22 * (wisp - 0.45));
 }
 void main () {
-  float pattern = pwarp(vUv * 20.0, 20.0, 4.0);
+  float pattern = pcloud(vUv * 9.0, 9.0);
   float mottle = pfbm(vUv * 26.0, 26.0, 3);
   float sparkle =
     smoothstep(0.8, 0.95, pnoise(vUv * 200.0, 200.0)) *
@@ -536,6 +538,15 @@ vec3 rgb2hsv (vec3 c) {
   float e = 1.0e-10;
   return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);
 }
+// One cloud type per form: size, stretch and direction all change, so the
+// regrown shape is plainly a different cloud. Negative values mirror it.
+vec4 formNoise (vec2 uv, float i) {
+  vec2 scales[8] = vec2[8](
+    vec2(1.0, 1.0), vec2(0.6, 1.7), vec2(-1.8, 1.8), vec2(0.65, 0.7),
+    vec2(1.5, -0.75), vec2(-1.3, -1.3), vec2(0.5, 1.2), vec2(2.1, 1.6));
+  vec2 p = mod(i, 2.0) > 0.5 ? uv.yx : uv;
+  return texture(uNoise, p * scales[int(i)] + vec2(0.371, 0.617) * i);
+}
 void main () {
   vec2 nUv = (vUv + uScroll) * vec2(uAspect, 1.0)
     / max(uTextureScale, 0.05);
@@ -545,10 +556,9 @@ void main () {
   // Crossfade between shifted copies of the noise, keeping its contrast.
   float form = floor(wiped.g);
   float w = smoothstep(0.0, 1.0, fract(wiped.g));
-  vec2 shift = vec2(0.371, 0.617);
   vec4 noise = mix(
-    texture(uNoise, nUv + shift * form),
-    texture(uNoise, nUv + shift * mod(form + 1.0, 8.0)),
+    formNoise(nUv, form),
+    formNoise(nUv, mod(form + 1.0, 8.0)),
     w);
   noise = clamp(0.5 + (noise - 0.5) / length(vec2(1.0 - w, w)), 0.0, 1.0);
   float warpN = noise.r;
