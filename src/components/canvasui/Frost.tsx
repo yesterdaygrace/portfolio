@@ -459,6 +459,7 @@ void main () {
     step(0.0, backUv.x) * step(backUv.x, 1.0) *
     step(0.0, backUv.y) * step(backUv.y, 1.0);
   float melt = clamp(back.r * inside - uDecay, 0.0, 1.0);
+  float phase = back.g * inside;
 
   vec2 nUv = (vUv + uScroll) * vec2(uAspect, 1.0)
     / max(uTextureScale, 0.05);
@@ -477,7 +478,11 @@ void main () {
   m *= uTouching;
 
   melt = clamp(melt + m, 0.0, 1.0);
-  outColor = vec4(vec3(melt), 1.0);
+  // Each pass of the cursor moves this spot on to a new frost pattern. Driven by
+  // distance, so a resting cursor does not churn it.
+  float travel = min(length(b - a), uRadius) / max(uRadius, 1e-3);
+  phase = mod(phase + 0.6 * travel * m / max(uMeltStrength, 1e-4), 8.0);
+  outColor = vec4(melt, phase, 0.0, 1.0);
 }`;
 
 const FRAG_FROST = `#version 300 es
@@ -534,10 +539,19 @@ vec3 rgb2hsv (vec3 c) {
 void main () {
   vec2 nUv = (vUv + uScroll) * vec2(uAspect, 1.0)
     / max(uTextureScale, 0.05);
-  vec4 noise = texture(uNoise, nUv);
-  float warpN = noise.r;
+  vec2 wiped = texture(uPointer, vUv).rg;
+  float meltRaw = wiped.r;
 
-  float meltRaw = texture(uPointer, vUv).r;
+  // Crossfade between shifted copies of the noise, keeping its contrast.
+  float form = floor(wiped.g);
+  float w = smoothstep(0.0, 1.0, fract(wiped.g));
+  vec2 shift = vec2(0.371, 0.617);
+  vec4 noise = mix(
+    texture(uNoise, nUv + shift * form),
+    texture(uNoise, nUv + shift * mod(form + 1.0, 8.0)),
+    w);
+  noise = clamp(0.5 + (noise - 0.5) / length(vec2(1.0 - w, w)), 0.0, 1.0);
+  float warpN = noise.r;
 
   vec2 edgeDist = min(vUv, 1.0 - vUv);
   float edgeBoost =
